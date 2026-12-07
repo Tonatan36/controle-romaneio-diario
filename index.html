@@ -376,6 +376,73 @@
       }
     }
 
+    /* ============================================================
+       CRM PROFISSIONAL v2 — SOMENTE CRM (#crm-workspace)
+       Adiciona: modo escuro do CRM, skeleton, toasts, destaque
+       de busca. Nada aqui atinge #romaneio-workspace.
+       ============================================================ */
+    #crm-toast-container { position: fixed; right: 18px; bottom: 18px; z-index: 20000; display: flex; flex-direction: column; gap: 8px; max-width: min(92vw, 360px); }
+    .crm-toast { background: #1E293B; color: #F8FAFC; border-radius: 10px; padding: 11px 14px; font-size: 0.86rem; font-weight: 600; box-shadow: 0 10px 30px rgba(15,23,42,.25); animation: crm-toast-in .25s ease; }
+    .crm-toast.sucesso { border-left: 4px solid #16A34A; }
+    .crm-toast.erro { border-left: 4px solid #DC2626; }
+    .crm-toast.info { border-left: 4px solid #4F46E5; }
+    @keyframes crm-toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    #crm-workspace .crm-skeleton { position: relative; overflow: hidden; background: #E8EDF3; border-radius: 8px; color: transparent !important; min-height: 18px; }
+    #crm-workspace .crm-skeleton::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent); animation: crm-shimmer 1.2s infinite; }
+    @keyframes crm-shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+    #crm-workspace mark.crm-hl { background: #FDE68A; color: #78350F; border-radius: 3px; padding: 0 1px; }
+    .crm-badge-validade { font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; white-space: nowrap; display: inline-block; background: #E0E7FF; color: #3730A3; }
+    .crm-badge-validade.vence-hoje { background: #FEF3C7; color: #92400E; }
+    .crm-badge-validade.vencida { background: #FEE2E2; color: #B91C1C; }
+    /* --- Modo escuro do CRM: só #crm-workspace (romaneio intacto) --- */
+    body.crm-dark.crm-mode { background: #0F172A; }
+    body.crm-dark #crm-workspace {
+      --crm-bg: #0F172A; --crm-card: #1E293B; --crm-border: #334155; --crm-border-soft: #243449;
+      --crm-primary: #818CF8; --crm-primary-hover: #6366F1; --crm-primary-strong: #60A5FA; --crm-primary-soft: #1E293B;
+      --crm-text: #F1F5F9; --crm-text-muted: #94A3B8; --crm-text-subtle: #64748B;
+      --crm-shadow: 0 1px 3px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.35);
+      --crm-shadow-hover: 0 4px 10px rgba(0,0,0,.45), 0 12px 28px rgba(0,0,0,.4);
+      background: var(--crm-bg); border-color: var(--crm-border);
+    }
+    body.crm-dark #crm-workspace .crm-sidebar { background: #111C2E; border-right-color: #243449; }
+    body.crm-dark #crm-workspace .crm-nav-btn { color: #CBD5E1; }
+    body.crm-dark #crm-workspace .crm-nav-btn:hover { background: #1E293B; }
+    body.crm-dark #crm-workspace .crm-search-box input { background: #1E293B; border-color: #334155; color: #F1F5F9; }
+    body.crm-dark #crm-workspace .crm-search-box input:focus { background: #0F172A; }
+    body.crm-dark #crm-workspace .crm-negocios-group { background: #16233A; }
+    body.crm-dark #crm-workspace .crm-sub-item { color: #CBD5E1; }
+    body.crm-dark #crm-workspace .crm-sub-item:hover, body.crm-dark #crm-workspace .crm-sub-item.active { background: #1E293B; color: #93C5FD; }
+    body.crm-dark #crm-workspace .crm-seller-card { background: #1E293B; border-color: #334155; }
+    body.crm-dark #crm-workspace .crm-seller-card:hover { background: #243449; }
+    body.crm-dark #crm-workspace .kanban-col { background: #16233A; border-color: #243449; }
+    body.crm-dark #crm-workspace .kanban-card { background: #1E293B; border-color: #334155; }
+    body.crm-dark #crm-workspace .monday-table th { background: #16233A; color: #94A3B8; border-color: #243449; }
+    body.crm-dark #crm-workspace .monday-table td { border-color: #243449; color: #F1F5F9; }
+    body.crm-dark #crm-workspace .monday-table tr:hover td { background: #16233A; }
+    body.crm-dark #crm-workspace .monday-group-header:hover { background: #16233A; }
+    body.crm-dark #crm-workspace .monday-group-footer { background: #16233A; color: #CBD5E1; }
+    body.crm-dark #crm-workspace .crm-table th { background: #16233A; color: #94A3B8; border-color: #243449; }
+    body.crm-dark #crm-workspace .crm-table td { border-color: #243449; color: #F1F5F9; }
+    body.crm-dark #crm-workspace .crm-modal { background: #1E293B; border-color: #334155; color: #F1F5F9; }
+    body.crm-dark #crm-workspace .monday-drawer { background: #1E293B; border-left-color: #334155; }
+    body.crm-dark #crm-workspace .timeline-item { background: #16233A; border-color: #243449; }
+    body.crm-dark #crm-workspace .timeline-text { color: #F1F5F9; }
+    body.crm-dark #crm-workspace input, body.crm-dark #crm-workspace select, body.crm-dark #crm-workspace textarea { background: #0F172A; border-color: #334155; color: #F1F5F9; }
+    body.crm-dark #crm-workspace .crm-btn-soft { background: #1E293B; border-color: #334155; color: #F1F5F9; }
+    body.crm-dark #crm-workspace .crm-select-pill { background: #1E293B; border-color: #334155; color: #F1F5F9; }
+    body.crm-dark #crm-workspace .cat-pill { background: #1E293B; border-color: #334155; color: #CBD5E1; }
+    body.crm-dark #crm-workspace .view-switcher { background: #16233A; }
+    body.crm-dark #crm-workspace .view-sw-btn { color: #CBD5E1; }
+    body.crm-dark #crm-workspace .kcard-cat { background: #243449; color: #CBD5E1; }
+    body.crm-dark #crm-workspace .seller-choice-btn { background: #16233A; border-color: #334155; color: #F1F5F9; }
+    body.crm-dark #crm-workspace .pdf-items-preview { background: #16233A; border-color: #334155; color: #E2E8F0; }
+    body.crm-dark #crm-workspace mark.crm-hl { background: #78350F; color: #FDE68A; }
+    body.crm-dark #crm-workspace .crm-skeleton { background: #243449; }
+    body.crm-dark #crm-workspace .crm-skeleton::after { background: linear-gradient(90deg, transparent, rgba(148,163,184,.25), transparent); }
+    body.crm-dark #crm-workspace .crm-badge-validade { background: #1E3A8A; color: #BFDBFE; }
+    body.crm-dark #crm-workspace .crm-badge-validade.vence-hoje { background: #78350F; color: #FDE68A; }
+    body.crm-dark #crm-workspace .crm-badge-validade.vencida { background: #7F1D1D; color: #FECACA; }
+
     @media print {
       body { background: #fff !important; color: #000 !important; padding: 0; }
       #crm-workspace, .crm-modal-backdrop, .monday-drawer-backdrop { display: none !important; }
@@ -566,72 +633,6 @@
       #crm-workspace * { animation: none !important; transition: none !important; }
     }
 
-    /* ============================================================
-       CRM PROFISSIONAL v2 — SOMENTE CRM (#crm-workspace)
-       Adiciona: modo escuro do CRM, skeleton, toasts, destaque
-       de busca. Nada aqui atinge #romaneio-workspace.
-       ============================================================ */
-    #crm-toast-container { position: fixed; right: 18px; bottom: 18px; z-index: 20000; display: flex; flex-direction: column; gap: 8px; max-width: min(92vw, 360px); }
-    .crm-toast { background: #1E293B; color: #F8FAFC; border-radius: 10px; padding: 11px 14px; font-size: 0.86rem; font-weight: 600; box-shadow: 0 10px 30px rgba(15,23,42,.25); animation: crm-toast-in .25s ease; }
-    .crm-toast.sucesso { border-left: 4px solid #16A34A; }
-    .crm-toast.erro { border-left: 4px solid #DC2626; }
-    .crm-toast.info { border-left: 4px solid #4F46E5; }
-    @keyframes crm-toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    #crm-workspace .crm-skeleton { position: relative; overflow: hidden; background: #E8EDF3; border-radius: 8px; color: transparent !important; min-height: 18px; }
-    #crm-workspace .crm-skeleton::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent); animation: crm-shimmer 1.2s infinite; }
-    @keyframes crm-shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
-    #crm-workspace mark.crm-hl { background: #FDE68A; color: #78350F; border-radius: 3px; padding: 0 1px; }
-    .crm-badge-validade { font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; white-space: nowrap; display: inline-block; background: #E0E7FF; color: #3730A3; }
-    .crm-badge-validade.vence-hoje { background: #FEF3C7; color: #92400E; }
-    .crm-badge-validade.vencida { background: #FEE2E2; color: #B91C1C; }
-    /* --- Modo escuro do CRM: só #crm-workspace (romaneio intacto) --- */
-    body.crm-dark.crm-mode { background: #0F172A; }
-    body.crm-dark #crm-workspace {
-      --crm-bg: #0F172A; --crm-card: #1E293B; --crm-border: #334155; --crm-border-soft: #243449;
-      --crm-primary: #818CF8; --crm-primary-hover: #6366F1; --crm-primary-strong: #60A5FA; --crm-primary-soft: #1E293B;
-      --crm-text: #F1F5F9; --crm-text-muted: #94A3B8; --crm-text-subtle: #64748B;
-      --crm-shadow: 0 1px 3px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.35);
-      --crm-shadow-hover: 0 4px 10px rgba(0,0,0,.45), 0 12px 28px rgba(0,0,0,.4);
-      background: var(--crm-bg); border-color: var(--crm-border);
-    }
-    body.crm-dark #crm-workspace .crm-sidebar { background: #111C2E; border-right-color: #243449; }
-    body.crm-dark #crm-workspace .crm-nav-btn { color: #CBD5E1; }
-    body.crm-dark #crm-workspace .crm-nav-btn:hover { background: #1E293B; }
-    body.crm-dark #crm-workspace .crm-search-box input { background: #1E293B; border-color: #334155; color: #F1F5F9; }
-    body.crm-dark #crm-workspace .crm-search-box input:focus { background: #0F172A; }
-    body.crm-dark #crm-workspace .crm-negocios-group { background: #16233A; }
-    body.crm-dark #crm-workspace .crm-sub-item { color: #CBD5E1; }
-    body.crm-dark #crm-workspace .crm-sub-item:hover, body.crm-dark #crm-workspace .crm-sub-item.active { background: #1E293B; color: #93C5FD; }
-    body.crm-dark #crm-workspace .crm-seller-card { background: #1E293B; border-color: #334155; }
-    body.crm-dark #crm-workspace .crm-seller-card:hover { background: #243449; }
-    body.crm-dark #crm-workspace .kanban-col { background: #16233A; border-color: #243449; }
-    body.crm-dark #crm-workspace .kanban-card { background: #1E293B; border-color: #334155; }
-    body.crm-dark #crm-workspace .monday-table th { background: #16233A; color: #94A3B8; border-color: #243449; }
-    body.crm-dark #crm-workspace .monday-table td { border-color: #243449; color: #F1F5F9; }
-    body.crm-dark #crm-workspace .monday-table tr:hover td { background: #16233A; }
-    body.crm-dark #crm-workspace .monday-group-header:hover { background: #16233A; }
-    body.crm-dark #crm-workspace .monday-group-footer { background: #16233A; color: #CBD5E1; }
-    body.crm-dark #crm-workspace .crm-table th { background: #16233A; color: #94A3B8; border-color: #243449; }
-    body.crm-dark #crm-workspace .crm-table td { border-color: #243449; color: #F1F5F9; }
-    body.crm-dark #crm-workspace .crm-modal { background: #1E293B; border-color: #334155; color: #F1F5F9; }
-    body.crm-dark #crm-workspace .monday-drawer { background: #1E293B; border-left-color: #334155; }
-    body.crm-dark #crm-workspace .timeline-item { background: #16233A; border-color: #243449; }
-    body.crm-dark #crm-workspace .timeline-text { color: #F1F5F9; }
-    body.crm-dark #crm-workspace input, body.crm-dark #crm-workspace select, body.crm-dark #crm-workspace textarea { background: #0F172A; border-color: #334155; color: #F1F5F9; }
-    body.crm-dark #crm-workspace .crm-btn-soft { background: #1E293B; border-color: #334155; color: #F1F5F9; }
-    body.crm-dark #crm-workspace .crm-select-pill { background: #1E293B; border-color: #334155; color: #F1F5F9; }
-    body.crm-dark #crm-workspace .cat-pill { background: #1E293B; border-color: #334155; color: #CBD5E1; }
-    body.crm-dark #crm-workspace .view-switcher { background: #16233A; }
-    body.crm-dark #crm-workspace .view-sw-btn { color: #CBD5E1; }
-    body.crm-dark #crm-workspace .kcard-cat { background: #243449; color: #CBD5E1; }
-    body.crm-dark #crm-workspace .seller-choice-btn { background: #16233A; border-color: #334155; color: #F1F5F9; }
-    body.crm-dark #crm-workspace .pdf-items-preview { background: #16233A; border-color: #334155; color: #E2E8F0; }
-    body.crm-dark #crm-workspace mark.crm-hl { background: #78350F; color: #FDE68A; }
-    body.crm-dark #crm-workspace .crm-skeleton { background: #243449; }
-    body.crm-dark #crm-workspace .crm-skeleton::after { background: linear-gradient(90deg, transparent, rgba(148,163,184,.25), transparent); }
-    body.crm-dark #crm-workspace .crm-badge-validade { background: #1E3A8A; color: #BFDBFE; }
-    body.crm-dark #crm-workspace .crm-badge-validade.vence-hoje { background: #78350F; color: #FDE68A; }
-    body.crm-dark #crm-workspace .crm-badge-validade.vencida { background: #7F1D1D; color: #FECACA; }
   </style>
 </head>
 <body>
