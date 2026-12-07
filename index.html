@@ -394,6 +394,178 @@
       th { background: #f1f5f9 !important; font-weight: 800; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .summary { color: #000 !important; border-top: 1px solid #000; padding-top: 8px; }
     }
+
+    /* ============================================================
+       TEMA PROFISSIONAL — SOMENTE CRM (#crm-workspace)
+       Bloco de overrides: nenhuma regra acima foi alterada.
+       Tudo aqui é escopado a #crm-workspace / body.crm-mode,
+       portanto o WORKSPACE DO ROMANEIO (#romaneio-workspace)
+       não é afetado em nada (nem visual, nem lógica).
+       Paleta: fundo #F6F7FB, cards #FFFFFF, índigo #4F46E5 /
+       #2563EB, texto #1E293B, secundário #64748B.
+       Verde/âmbar/vermelho só para status (não alterados).
+       ============================================================ */
+    #crm-workspace {
+      --crm-bg: #F6F7FB;
+      --crm-card: #FFFFFF;
+      --crm-border: #E5E7EB;
+      --crm-border-soft: #EEF0F4;
+      --crm-primary: #4F46E5;
+      --crm-primary-hover: #4338CA;
+      --crm-primary-strong: #2563EB;
+      --crm-primary-soft: #EEF2FF;
+      --crm-text: #1E293B;
+      --crm-text-muted: #64748B;
+      --crm-text-subtle: #94A3B8;
+      --crm-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.05);
+      --crm-shadow-hover: 0 4px 10px rgba(15, 23, 42, 0.08), 0 12px 28px rgba(15, 23, 42, 0.10);
+    }
+
+    /* Fundo do modo CRM + moldura do workspace */
+    body.crm-mode { background: #F6F7FB; }
+    #crm-workspace { background: var(--crm-bg); border-color: var(--crm-border); box-shadow: 0 18px 45px rgba(15, 23, 42, 0.10); }
+
+    /* Sidebar */
+    #crm-workspace .crm-sidebar { background: #FFFFFF; border-right-color: var(--crm-border); }
+    #crm-workspace .crm-logo-badge { background: var(--crm-primary); color: #FFFFFF; }
+    #crm-workspace .crm-brand-title { color: var(--crm-text); }
+    #crm-workspace .crm-brand-sub { color: var(--crm-text-muted); }
+    #crm-workspace .crm-search-box input { background: #F1F5F9; border-color: var(--crm-border); color: var(--crm-text); }
+    #crm-workspace .crm-search-box input:focus { outline: 2px solid var(--crm-primary); background: #FFFFFF; }
+    #crm-workspace .crm-search-icon { color: var(--crm-text-muted); }
+    #crm-workspace .crm-kbd-hint { background: #E2E8F0; color: #475569; }
+
+    /* Navegação lateral */
+    #crm-workspace .crm-nav-btn { color: #334155; }
+    #crm-workspace .crm-nav-btn:hover { background: #F1F5F9; }
+    #crm-workspace .crm-nav-btn.active { background: var(--crm-primary); color: #FFFFFF; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.30); }
+    #crm-workspace .crm-nav-icon { background: rgba(15, 23, 42, 0.06); }
+    #crm-workspace .crm-nav-btn.active .crm-nav-icon { background: rgba(255, 255, 255, 0.20); color: #FFFFFF; }
+    #crm-workspace .crm-pill-count { background: var(--crm-primary-soft); color: #4338CA; }
+    #crm-workspace .crm-nav-btn.active .crm-pill-count { background: rgba(255, 255, 255, 0.20); color: #FFFFFF; }
+    #crm-workspace .crm-negocios-group { background: #F1F5F9; }
+    #crm-workspace .crm-subnav { border-left-color: #E2E8F0; }
+    #crm-workspace .crm-sub-item { color: #475569; }
+    #crm-workspace .crm-sub-item:hover, #crm-workspace .crm-sub-item.active { background: var(--crm-primary-soft); color: var(--crm-primary-strong); }
+    #crm-workspace .crm-sub-meta { color: var(--crm-text-muted); }
+
+    /* Cartão do vendedor + voltar ao romaneio (botão dentro do CRM) */
+    #crm-workspace .crm-sidebar-footer { border-top-color: var(--crm-border); }
+    #crm-workspace .crm-seller-card { background: #F8FAFC; border-color: var(--crm-border); }
+    #crm-workspace .crm-seller-card:hover { background: #F1F5F9; }
+    #crm-workspace .crm-avatar { background: var(--crm-primary); color: #FFFFFF; }
+    #crm-workspace .crm-seller-name { color: var(--crm-text); }
+    #crm-workspace .crm-seller-role { color: var(--crm-text-muted); }
+    #crm-workspace .btn-back-romaneio { background: var(--crm-text); color: #FFFFFF; border-radius: 8px; }
+    #crm-workspace .btn-back-romaneio:hover { background: #0F172A; }
+
+    /* Topo / títulos / controles */
+    #crm-workspace .crm-page-title h2 { color: var(--crm-text); }
+    #crm-workspace .crm-page-title p { color: var(--crm-text-muted); }
+    #crm-workspace .crm-select-pill { background: #FFFFFF; border-color: var(--crm-border); color: var(--crm-text); border-radius: 8px; }
+    #crm-workspace .crm-btn-dark { background: var(--crm-primary); border-radius: 8px; }
+    #crm-workspace .crm-btn-dark:hover { background: var(--crm-primary-hover); }
+    #crm-workspace .crm-btn-pdf { border-radius: 8px; }
+    #crm-workspace .crm-btn-soft { background: #FFFFFF; border-color: var(--crm-border); color: var(--crm-text); border-radius: 8px; }
+    #crm-workspace .crm-btn-soft.active-filter { background: var(--crm-primary); color: #FFFFFF; border-color: var(--crm-primary); }
+    #crm-workspace input, #crm-workspace select, #crm-workspace textarea { border-radius: 8px; }
+    #crm-workspace input:focus, #crm-workspace select:focus, #crm-workspace textarea:focus { outline-color: var(--crm-primary); border-color: var(--crm-primary); }
+
+    /* Cards (12px, sombra leve, hover sobe 2px) */
+    #crm-workspace .balcao-express-card,
+    #crm-workspace .meta-bar-card,
+    #crm-workspace .crm-kpi-card,
+    #crm-workspace .monday-toolbar,
+    #crm-workspace .monday-group,
+    #crm-workspace .crm-panel-card {
+      background: var(--crm-card);
+      border-color: var(--crm-border);
+      border-radius: 12px;
+      box-shadow: var(--crm-shadow);
+    }
+    #crm-workspace .balcao-express-title { color: var(--crm-text); }
+    #crm-workspace .balcao-express-grid input, #crm-workspace .balcao-express-grid select { background: #F8FAFC; border-color: var(--crm-border); border-radius: 8px; color: var(--crm-text); }
+    #crm-workspace .cat-pill { background: #F1F5F9; border-color: var(--crm-border); color: #334155; }
+    #crm-workspace .cat-pill.active { background: var(--crm-primary); color: #FFFFFF; border-color: var(--crm-primary); }
+    #crm-workspace .meta-progress-track { background: #E2E8F0; }
+    #crm-workspace .meta-progress-fill { background: linear-gradient(90deg, #4F46E5, #2563EB); }
+    #crm-workspace .crm-kpi-label { color: var(--crm-text-muted); }
+    #crm-workspace .crm-kpi-value { color: var(--crm-text); }
+    #crm-workspace .crm-kpi-sub { color: #475569; }
+
+    /* Tabelas estilo Monday / CRM */
+    #crm-workspace .view-switcher { background: #F1F5F9; }
+    #crm-workspace .view-sw-btn { color: #475569; }
+    #crm-workspace .view-sw-btn.active { background: var(--crm-primary); color: #FFFFFF; }
+    #crm-workspace .monday-group-header:hover { background: #F8FAFC; }
+    #crm-workspace .monday-table th { background: #F8FAFC; color: var(--crm-text-muted); border-bottom-color: var(--crm-border); border-right-color: var(--crm-border-soft); }
+    #crm-workspace .monday-table td { border-bottom-color: var(--crm-border-soft); border-right-color: var(--crm-border-soft); color: var(--crm-text); }
+    #crm-workspace .monday-table tr:hover td { background: #F8FAFC; }
+    #crm-workspace .monday-item-link { color: var(--crm-text); }
+    #crm-workspace .monday-item-link:hover { color: var(--crm-primary-strong); }
+    #crm-workspace .monday-group-footer { background: #F8FAFC; color: #475569; }
+    #crm-workspace .crm-table th { background: #F8FAFC; color: var(--crm-text-muted); border-color: var(--crm-border); }
+    #crm-workspace .crm-table td { border-color: var(--crm-border-soft); color: var(--crm-text); }
+    #crm-workspace .abc-A { background: var(--crm-primary); color: #FFFFFF; }
+
+    /* Kanban */
+    #crm-workspace .kanban-col { background: #F1F5F9; border-color: var(--crm-border); border-radius: 12px; }
+    #crm-workspace .kanban-col.drag-over { background: var(--crm-primary-soft); border-color: var(--crm-primary); }
+    #crm-workspace .kanban-col-header { border-bottom-color: var(--crm-border); }
+    #crm-workspace .kanban-col-title { color: var(--crm-text); }
+    #crm-workspace .kanban-col-sum { color: var(--crm-text-muted); }
+    #crm-workspace .kanban-card { background: var(--crm-card); border-color: var(--crm-border); border-radius: 12px; box-shadow: var(--crm-shadow); }
+    #crm-workspace .kcard-cat { background: var(--crm-primary-soft); color: #4338CA; }
+    #crm-workspace .kcard-seller { background: var(--crm-primary); color: #FFFFFF; }
+    #crm-workspace .kcard-client { color: var(--crm-text); }
+    #crm-workspace .kcard-client:hover { color: var(--crm-primary-strong); }
+    #crm-workspace .kcard-meta { color: var(--crm-text-muted); }
+    #crm-workspace .kcard-actions { border-top-color: var(--crm-border-soft); }
+    #crm-workspace .kcard-btn-move { background: #F1F5F9; color: var(--crm-text); }
+
+    /* Drawer e modais */
+    #crm-workspace .monday-drawer { background: #FFFFFF; border-left-color: var(--crm-border); }
+    #crm-workspace .timeline-item { background: #F8FAFC; border-color: var(--crm-border); }
+    #crm-workspace .timeline-meta { color: var(--crm-text-muted); }
+    #crm-workspace .timeline-text { color: var(--crm-text); }
+    #crm-workspace .crm-modal { background: #FFFFFF; border-color: var(--crm-border); border-radius: 12px; color: var(--crm-text); }
+    #crm-workspace .seller-choice-btn { background: #F8FAFC; border-color: var(--crm-border); border-radius: 12px; color: var(--crm-text); }
+    #crm-workspace .seller-choice-btn:hover { background: var(--crm-primary); color: #FFFFFF; border-color: var(--crm-primary); }
+    #crm-workspace .pdf-items-preview { background: #F8FAFC; border-color: var(--crm-border); color: #334155; }
+
+    /* ---------- Transições e animações (só CRM, 200–300ms) ---------- */
+    #crm-workspace .crm-view-section { animation: crm-view-in 0.28s ease both; }
+    @keyframes crm-view-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    #crm-workspace .crm-modal-backdrop.open .crm-modal { animation: crm-modal-in 0.25s ease both; }
+    @keyframes crm-modal-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    #crm-workspace .monday-drawer-backdrop.open .monday-drawer { animation: crm-drawer-in 0.28s ease both; }
+    @keyframes crm-drawer-in { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+    #crm-workspace .crm-kpi-card,
+    #crm-workspace .monday-group,
+    #crm-workspace .crm-panel-card,
+    #crm-workspace .balcao-express-card,
+    #crm-workspace .meta-bar-card,
+    #crm-workspace .kanban-card { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+    #crm-workspace .crm-kpi-card:hover,
+    #crm-workspace .monday-group:hover,
+    #crm-workspace .crm-panel-card:hover,
+    #crm-workspace .balcao-express-card:hover,
+    #crm-workspace .meta-bar-card:hover { transform: translateY(-2px); box-shadow: var(--crm-shadow-hover); }
+    #crm-workspace .kanban-card:hover { transform: translateY(-2px); box-shadow: var(--crm-shadow-hover); }
+    #crm-workspace .crm-nav-btn,
+    #crm-workspace .crm-sub-item,
+    #crm-workspace .cat-pill,
+    #crm-workspace .view-sw-btn,
+    #crm-workspace .crm-btn-dark,
+    #crm-workspace .crm-btn-soft,
+    #crm-workspace .crm-btn-pdf,
+    #crm-workspace .btn-back-romaneio,
+    #crm-workspace .seller-choice-btn,
+    #crm-workspace .kcard-btn { transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease; }
+    @media (prefers-reduced-motion: reduce) {
+      #crm-workspace * { animation: none !important; transition: none !important; }
+    }
+
   </style>
 </head>
 <body>
