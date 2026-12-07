@@ -394,6 +394,244 @@
       th { background: #f1f5f9 !important; font-weight: 800; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .summary { color: #000 !important; border-top: 1px solid #000; padding-top: 8px; }
     }
+
+    /* ============================================================
+       TEMA PROFISSIONAL — SOMENTE CRM (#crm-workspace)
+       Bloco de overrides: nenhuma regra acima foi alterada.
+       Tudo aqui é escopado a #crm-workspace / body.crm-mode,
+       portanto o WORKSPACE DO ROMANEIO (#romaneio-workspace)
+       não é afetado em nada (nem visual, nem lógica).
+       Paleta: fundo #F6F7FB, cards #FFFFFF, índigo #4F46E5 /
+       #2563EB, texto #1E293B, secundário #64748B.
+       Verde/âmbar/vermelho só para status (não alterados).
+       ============================================================ */
+    #crm-workspace {
+      --crm-bg: #F6F7FB;
+      --crm-card: #FFFFFF;
+      --crm-border: #E5E7EB;
+      --crm-border-soft: #EEF0F4;
+      --crm-primary: #4F46E5;
+      --crm-primary-hover: #4338CA;
+      --crm-primary-strong: #2563EB;
+      --crm-primary-soft: #EEF2FF;
+      --crm-text: #1E293B;
+      --crm-text-muted: #64748B;
+      --crm-text-subtle: #94A3B8;
+      --crm-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.05);
+      --crm-shadow-hover: 0 4px 10px rgba(15, 23, 42, 0.08), 0 12px 28px rgba(15, 23, 42, 0.10);
+    }
+
+    /* Fundo do modo CRM + moldura do workspace */
+    body.crm-mode { background: #F6F7FB; }
+    #crm-workspace { background: var(--crm-bg); border-color: var(--crm-border); box-shadow: 0 18px 45px rgba(15, 23, 42, 0.10); }
+
+    /* Sidebar */
+    #crm-workspace .crm-sidebar { background: #FFFFFF; border-right-color: var(--crm-border); }
+    #crm-workspace .crm-logo-badge { background: var(--crm-primary); color: #FFFFFF; }
+    #crm-workspace .crm-brand-title { color: var(--crm-text); }
+    #crm-workspace .crm-brand-sub { color: var(--crm-text-muted); }
+    #crm-workspace .crm-search-box input { background: #F1F5F9; border-color: var(--crm-border); color: var(--crm-text); }
+    #crm-workspace .crm-search-box input:focus { outline: 2px solid var(--crm-primary); background: #FFFFFF; }
+    #crm-workspace .crm-search-icon { color: var(--crm-text-muted); }
+    #crm-workspace .crm-kbd-hint { background: #E2E8F0; color: #475569; }
+
+    /* Navegação lateral */
+    #crm-workspace .crm-nav-btn { color: #334155; }
+    #crm-workspace .crm-nav-btn:hover { background: #F1F5F9; }
+    #crm-workspace .crm-nav-btn.active { background: var(--crm-primary); color: #FFFFFF; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.30); }
+    #crm-workspace .crm-nav-icon { background: rgba(15, 23, 42, 0.06); }
+    #crm-workspace .crm-nav-btn.active .crm-nav-icon { background: rgba(255, 255, 255, 0.20); color: #FFFFFF; }
+    #crm-workspace .crm-pill-count { background: var(--crm-primary-soft); color: #4338CA; }
+    #crm-workspace .crm-nav-btn.active .crm-pill-count { background: rgba(255, 255, 255, 0.20); color: #FFFFFF; }
+    #crm-workspace .crm-negocios-group { background: #F1F5F9; }
+    #crm-workspace .crm-subnav { border-left-color: #E2E8F0; }
+    #crm-workspace .crm-sub-item { color: #475569; }
+    #crm-workspace .crm-sub-item:hover, #crm-workspace .crm-sub-item.active { background: var(--crm-primary-soft); color: var(--crm-primary-strong); }
+    #crm-workspace .crm-sub-meta { color: var(--crm-text-muted); }
+
+    /* Cartão do vendedor + voltar ao romaneio (botão dentro do CRM) */
+    #crm-workspace .crm-sidebar-footer { border-top-color: var(--crm-border); }
+    #crm-workspace .crm-seller-card { background: #F8FAFC; border-color: var(--crm-border); }
+    #crm-workspace .crm-seller-card:hover { background: #F1F5F9; }
+    #crm-workspace .crm-avatar { background: var(--crm-primary); color: #FFFFFF; }
+    #crm-workspace .crm-seller-name { color: var(--crm-text); }
+    #crm-workspace .crm-seller-role { color: var(--crm-text-muted); }
+    #crm-workspace .btn-back-romaneio { background: var(--crm-text); color: #FFFFFF; border-radius: 8px; }
+    #crm-workspace .btn-back-romaneio:hover { background: #0F172A; }
+
+    /* Topo / títulos / controles */
+    #crm-workspace .crm-page-title h2 { color: var(--crm-text); }
+    #crm-workspace .crm-page-title p { color: var(--crm-text-muted); }
+    #crm-workspace .crm-select-pill { background: #FFFFFF; border-color: var(--crm-border); color: var(--crm-text); border-radius: 8px; }
+    #crm-workspace .crm-btn-dark { background: var(--crm-primary); border-radius: 8px; }
+    #crm-workspace .crm-btn-dark:hover { background: var(--crm-primary-hover); }
+    #crm-workspace .crm-btn-pdf { border-radius: 8px; }
+    #crm-workspace .crm-btn-soft { background: #FFFFFF; border-color: var(--crm-border); color: var(--crm-text); border-radius: 8px; }
+    #crm-workspace .crm-btn-soft.active-filter { background: var(--crm-primary); color: #FFFFFF; border-color: var(--crm-primary); }
+    #crm-workspace input, #crm-workspace select, #crm-workspace textarea { border-radius: 8px; }
+    #crm-workspace input:focus, #crm-workspace select:focus, #crm-workspace textarea:focus { outline-color: var(--crm-primary); border-color: var(--crm-primary); }
+
+    /* Cards (12px, sombra leve, hover sobe 2px) */
+    #crm-workspace .balcao-express-card,
+    #crm-workspace .meta-bar-card,
+    #crm-workspace .crm-kpi-card,
+    #crm-workspace .monday-toolbar,
+    #crm-workspace .monday-group,
+    #crm-workspace .crm-panel-card {
+      background: var(--crm-card);
+      border-color: var(--crm-border);
+      border-radius: 12px;
+      box-shadow: var(--crm-shadow);
+    }
+    #crm-workspace .balcao-express-title { color: var(--crm-text); }
+    #crm-workspace .balcao-express-grid input, #crm-workspace .balcao-express-grid select { background: #F8FAFC; border-color: var(--crm-border); border-radius: 8px; color: var(--crm-text); }
+    #crm-workspace .cat-pill { background: #F1F5F9; border-color: var(--crm-border); color: #334155; }
+    #crm-workspace .cat-pill.active { background: var(--crm-primary); color: #FFFFFF; border-color: var(--crm-primary); }
+    #crm-workspace .meta-progress-track { background: #E2E8F0; }
+    #crm-workspace .meta-progress-fill { background: linear-gradient(90deg, #4F46E5, #2563EB); }
+    #crm-workspace .crm-kpi-label { color: var(--crm-text-muted); }
+    #crm-workspace .crm-kpi-value { color: var(--crm-text); }
+    #crm-workspace .crm-kpi-sub { color: #475569; }
+
+    /* Tabelas estilo Monday / CRM */
+    #crm-workspace .view-switcher { background: #F1F5F9; }
+    #crm-workspace .view-sw-btn { color: #475569; }
+    #crm-workspace .view-sw-btn.active { background: var(--crm-primary); color: #FFFFFF; }
+    #crm-workspace .monday-group-header:hover { background: #F8FAFC; }
+    #crm-workspace .monday-table th { background: #F8FAFC; color: var(--crm-text-muted); border-bottom-color: var(--crm-border); border-right-color: var(--crm-border-soft); }
+    #crm-workspace .monday-table td { border-bottom-color: var(--crm-border-soft); border-right-color: var(--crm-border-soft); color: var(--crm-text); }
+    #crm-workspace .monday-table tr:hover td { background: #F8FAFC; }
+    #crm-workspace .monday-item-link { color: var(--crm-text); }
+    #crm-workspace .monday-item-link:hover { color: var(--crm-primary-strong); }
+    #crm-workspace .monday-group-footer { background: #F8FAFC; color: #475569; }
+    #crm-workspace .crm-table th { background: #F8FAFC; color: var(--crm-text-muted); border-color: var(--crm-border); }
+    #crm-workspace .crm-table td { border-color: var(--crm-border-soft); color: var(--crm-text); }
+    #crm-workspace .abc-A { background: var(--crm-primary); color: #FFFFFF; }
+
+    /* Kanban */
+    #crm-workspace .kanban-col { background: #F1F5F9; border-color: var(--crm-border); border-radius: 12px; }
+    #crm-workspace .kanban-col.drag-over { background: var(--crm-primary-soft); border-color: var(--crm-primary); }
+    #crm-workspace .kanban-col-header { border-bottom-color: var(--crm-border); }
+    #crm-workspace .kanban-col-title { color: var(--crm-text); }
+    #crm-workspace .kanban-col-sum { color: var(--crm-text-muted); }
+    #crm-workspace .kanban-card { background: var(--crm-card); border-color: var(--crm-border); border-radius: 12px; box-shadow: var(--crm-shadow); }
+    #crm-workspace .kcard-cat { background: var(--crm-primary-soft); color: #4338CA; }
+    #crm-workspace .kcard-seller { background: var(--crm-primary); color: #FFFFFF; }
+    #crm-workspace .kcard-client { color: var(--crm-text); }
+    #crm-workspace .kcard-client:hover { color: var(--crm-primary-strong); }
+    #crm-workspace .kcard-meta { color: var(--crm-text-muted); }
+    #crm-workspace .kcard-actions { border-top-color: var(--crm-border-soft); }
+    #crm-workspace .kcard-btn-move { background: #F1F5F9; color: var(--crm-text); }
+
+    /* Drawer e modais */
+    #crm-workspace .monday-drawer { background: #FFFFFF; border-left-color: var(--crm-border); }
+    #crm-workspace .timeline-item { background: #F8FAFC; border-color: var(--crm-border); }
+    #crm-workspace .timeline-meta { color: var(--crm-text-muted); }
+    #crm-workspace .timeline-text { color: var(--crm-text); }
+    #crm-workspace .crm-modal { background: #FFFFFF; border-color: var(--crm-border); border-radius: 12px; color: var(--crm-text); }
+    #crm-workspace .seller-choice-btn { background: #F8FAFC; border-color: var(--crm-border); border-radius: 12px; color: var(--crm-text); }
+    #crm-workspace .seller-choice-btn:hover { background: var(--crm-primary); color: #FFFFFF; border-color: var(--crm-primary); }
+    #crm-workspace .pdf-items-preview { background: #F8FAFC; border-color: var(--crm-border); color: #334155; }
+
+    /* ---------- Transições e animações (só CRM, 200–300ms) ---------- */
+    #crm-workspace .crm-view-section { animation: crm-view-in 0.28s ease both; }
+    @keyframes crm-view-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    #crm-workspace .crm-modal-backdrop.open .crm-modal { animation: crm-modal-in 0.25s ease both; }
+    @keyframes crm-modal-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    #crm-workspace .monday-drawer-backdrop.open .monday-drawer { animation: crm-drawer-in 0.28s ease both; }
+    @keyframes crm-drawer-in { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+    #crm-workspace .crm-kpi-card,
+    #crm-workspace .monday-group,
+    #crm-workspace .crm-panel-card,
+    #crm-workspace .balcao-express-card,
+    #crm-workspace .meta-bar-card,
+    #crm-workspace .kanban-card { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+    #crm-workspace .crm-kpi-card:hover,
+    #crm-workspace .monday-group:hover,
+    #crm-workspace .crm-panel-card:hover,
+    #crm-workspace .balcao-express-card:hover,
+    #crm-workspace .meta-bar-card:hover { transform: translateY(-2px); box-shadow: var(--crm-shadow-hover); }
+    #crm-workspace .kanban-card:hover { transform: translateY(-2px); box-shadow: var(--crm-shadow-hover); }
+    #crm-workspace .crm-nav-btn,
+    #crm-workspace .crm-sub-item,
+    #crm-workspace .cat-pill,
+    #crm-workspace .view-sw-btn,
+    #crm-workspace .crm-btn-dark,
+    #crm-workspace .crm-btn-soft,
+    #crm-workspace .crm-btn-pdf,
+    #crm-workspace .btn-back-romaneio,
+    #crm-workspace .seller-choice-btn,
+    #crm-workspace .kcard-btn { transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease; }
+    @media (prefers-reduced-motion: reduce) {
+      #crm-workspace * { animation: none !important; transition: none !important; }
+    }
+
+    /* ============================================================
+       CRM PROFISSIONAL v2 — SOMENTE CRM (#crm-workspace)
+       Adiciona: modo escuro do CRM, skeleton, toasts, destaque
+       de busca. Nada aqui atinge #romaneio-workspace.
+       ============================================================ */
+    #crm-toast-container { position: fixed; right: 18px; bottom: 18px; z-index: 20000; display: flex; flex-direction: column; gap: 8px; max-width: min(92vw, 360px); }
+    .crm-toast { background: #1E293B; color: #F8FAFC; border-radius: 10px; padding: 11px 14px; font-size: 0.86rem; font-weight: 600; box-shadow: 0 10px 30px rgba(15,23,42,.25); animation: crm-toast-in .25s ease; }
+    .crm-toast.sucesso { border-left: 4px solid #16A34A; }
+    .crm-toast.erro { border-left: 4px solid #DC2626; }
+    .crm-toast.info { border-left: 4px solid #4F46E5; }
+    @keyframes crm-toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    #crm-workspace .crm-skeleton { position: relative; overflow: hidden; background: #E8EDF3; border-radius: 8px; color: transparent !important; min-height: 18px; }
+    #crm-workspace .crm-skeleton::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent); animation: crm-shimmer 1.2s infinite; }
+    @keyframes crm-shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+    #crm-workspace mark.crm-hl { background: #FDE68A; color: #78350F; border-radius: 3px; padding: 0 1px; }
+    .crm-badge-validade { font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; white-space: nowrap; display: inline-block; background: #E0E7FF; color: #3730A3; }
+    .crm-badge-validade.vence-hoje { background: #FEF3C7; color: #92400E; }
+    .crm-badge-validade.vencida { background: #FEE2E2; color: #B91C1C; }
+    /* --- Modo escuro do CRM: só #crm-workspace (romaneio intacto) --- */
+    body.crm-dark.crm-mode { background: #0F172A; }
+    body.crm-dark #crm-workspace {
+      --crm-bg: #0F172A; --crm-card: #1E293B; --crm-border: #334155; --crm-border-soft: #243449;
+      --crm-primary: #818CF8; --crm-primary-hover: #6366F1; --crm-primary-strong: #60A5FA; --crm-primary-soft: #1E293B;
+      --crm-text: #F1F5F9; --crm-text-muted: #94A3B8; --crm-text-subtle: #64748B;
+      --crm-shadow: 0 1px 3px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.35);
+      --crm-shadow-hover: 0 4px 10px rgba(0,0,0,.45), 0 12px 28px rgba(0,0,0,.4);
+      background: var(--crm-bg); border-color: var(--crm-border);
+    }
+    body.crm-dark #crm-workspace .crm-sidebar { background: #111C2E; border-right-color: #243449; }
+    body.crm-dark #crm-workspace .crm-nav-btn { color: #CBD5E1; }
+    body.crm-dark #crm-workspace .crm-nav-btn:hover { background: #1E293B; }
+    body.crm-dark #crm-workspace .crm-search-box input { background: #1E293B; border-color: #334155; color: #F1F5F9; }
+    body.crm-dark #crm-workspace .crm-search-box input:focus { background: #0F172A; }
+    body.crm-dark #crm-workspace .crm-negocios-group { background: #16233A; }
+    body.crm-dark #crm-workspace .crm-sub-item { color: #CBD5E1; }
+    body.crm-dark #crm-workspace .crm-sub-item:hover, body.crm-dark #crm-workspace .crm-sub-item.active { background: #1E293B; color: #93C5FD; }
+    body.crm-dark #crm-workspace .crm-seller-card { background: #1E293B; border-color: #334155; }
+    body.crm-dark #crm-workspace .crm-seller-card:hover { background: #243449; }
+    body.crm-dark #crm-workspace .kanban-col { background: #16233A; border-color: #243449; }
+    body.crm-dark #crm-workspace .kanban-card { background: #1E293B; border-color: #334155; }
+    body.crm-dark #crm-workspace .monday-table th { background: #16233A; color: #94A3B8; border-color: #243449; }
+    body.crm-dark #crm-workspace .monday-table td { border-color: #243449; color: #F1F5F9; }
+    body.crm-dark #crm-workspace .monday-table tr:hover td { background: #16233A; }
+    body.crm-dark #crm-workspace .monday-group-header:hover { background: #16233A; }
+    body.crm-dark #crm-workspace .monday-group-footer { background: #16233A; color: #CBD5E1; }
+    body.crm-dark #crm-workspace .crm-table th { background: #16233A; color: #94A3B8; border-color: #243449; }
+    body.crm-dark #crm-workspace .crm-table td { border-color: #243449; color: #F1F5F9; }
+    body.crm-dark #crm-workspace .crm-modal { background: #1E293B; border-color: #334155; color: #F1F5F9; }
+    body.crm-dark #crm-workspace .monday-drawer { background: #1E293B; border-left-color: #334155; }
+    body.crm-dark #crm-workspace .timeline-item { background: #16233A; border-color: #243449; }
+    body.crm-dark #crm-workspace .timeline-text { color: #F1F5F9; }
+    body.crm-dark #crm-workspace input, body.crm-dark #crm-workspace select, body.crm-dark #crm-workspace textarea { background: #0F172A; border-color: #334155; color: #F1F5F9; }
+    body.crm-dark #crm-workspace .crm-btn-soft { background: #1E293B; border-color: #334155; color: #F1F5F9; }
+    body.crm-dark #crm-workspace .crm-select-pill { background: #1E293B; border-color: #334155; color: #F1F5F9; }
+    body.crm-dark #crm-workspace .cat-pill { background: #1E293B; border-color: #334155; color: #CBD5E1; }
+    body.crm-dark #crm-workspace .view-switcher { background: #16233A; }
+    body.crm-dark #crm-workspace .view-sw-btn { color: #CBD5E1; }
+    body.crm-dark #crm-workspace .kcard-cat { background: #243449; color: #CBD5E1; }
+    body.crm-dark #crm-workspace .seller-choice-btn { background: #16233A; border-color: #334155; color: #F1F5F9; }
+    body.crm-dark #crm-workspace .pdf-items-preview { background: #16233A; border-color: #334155; color: #E2E8F0; }
+    body.crm-dark #crm-workspace mark.crm-hl { background: #78350F; color: #FDE68A; }
+    body.crm-dark #crm-workspace .crm-skeleton { background: #243449; }
+    body.crm-dark #crm-workspace .crm-skeleton::after { background: linear-gradient(90deg, transparent, rgba(148,163,184,.25), transparent); }
+    body.crm-dark #crm-workspace .crm-badge-validade { background: #1E3A8A; color: #BFDBFE; }
+    body.crm-dark #crm-workspace .crm-badge-validade.vence-hoje { background: #78350F; color: #FDE68A; }
+    body.crm-dark #crm-workspace .crm-badge-validade.vencida { background: #7F1D1D; color: #FECACA; }
   </style>
 </head>
 <body>
@@ -767,6 +1005,7 @@
 
   <!-- ================= WORKSPACE 2: CRM COMERCIAL ================= -->
   <div id="crm-workspace">
+    <div id="crm-toast-container" aria-live="polite"></div>
     <aside class="crm-sidebar">
       <div>
         <div class="crm-brand-row">
@@ -847,6 +1086,7 @@
         <button type="button" id="btn-voltar-romaneio" class="btn-back-romaneio">
           🚚 Voltar ao Romaneio
         </button>
+        <button type="button" class="crm-btn-soft" style="width:100%;" onclick="baixarBackupCrm()" title="Exportar todos os dados do CRM em um arquivo JSON">💾 Backup CRM (.json)</button>
       </div>
     </aside>
 
@@ -868,6 +1108,8 @@
           <input type="file" id="input-pdf-og1" accept=".pdf,application/pdf" style="display:none;" />
           <button type="button" class="crm-btn-pdf" onclick="document.getElementById('input-pdf-og1').click()">📄 Importar PDF OG1</button>
           <button type="button" class="crm-btn-soft" onclick="sincronizarDadosCRM()">🔄 Sincronizar</button>
+          <button type="button" id="btn-crm-tema" class="crm-btn-soft" title="Alternar modo escuro do CRM">🌙 Escuro</button>
+          <button type="button" class="crm-btn-soft" onclick="limparFiltrosCrm()" title="Limpar busca e filtros do CRM">🧹 Limpar filtros</button>
           <button type="button" class="crm-btn-dark" onclick="abrirModalNovoNegocio()">+ Novo Negócio / Orçamento</button>
         </div>
       </div>
@@ -913,6 +1155,33 @@
           </div>
           <div class="meta-progress-track">
             <div id="meta-progress-fill" class="meta-progress-fill" style="width:0%;"></div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;">
+          <h3 style="margin:0;font-size:1rem;">📅 Hoje — <span id="crm-hoje-data"></span></h3>
+          <span style="font-size:0.78rem;color:#78716c;font-weight:700;">Só dados do dia, do CRM + romaneio</span>
+        </div>
+        <div class="crm-kpi-grid">
+          <div class="crm-kpi-card">
+            <div class="crm-kpi-label">Vendas fechadas hoje</div>
+            <div id="kpi-hoje-vendas" class="crm-kpi-value">R$ 0,00</div>
+            <div id="kpi-hoje-vendas-sub" class="crm-kpi-sub">0 venda(s) hoje</div>
+          </div>
+          <div class="crm-kpi-card">
+            <div class="crm-kpi-label">Ticket médio hoje</div>
+            <div id="kpi-hoje-ticket" class="crm-kpi-value">R$ 0,00</div>
+            <div id="kpi-hoje-ticket-sub" class="crm-kpi-sub">Média das vendas de hoje</div>
+          </div>
+          <div class="crm-kpi-card">
+            <div class="crm-kpi-label">Clientes novos hoje</div>
+            <div id="kpi-hoje-novos" class="crm-kpi-value">0</div>
+            <div id="kpi-hoje-novos-sub" class="crm-kpi-sub">Primeira compra registrada hoje</div>
+          </div>
+          <div class="crm-kpi-card">
+            <div class="crm-kpi-label">Funil hoje (abertos)</div>
+            <div id="kpi-hoje-funil" class="crm-kpi-value">0</div>
+            <div id="kpi-hoje-funil-sub" class="crm-kpi-sub">Qualificação • Proposta • Negociação</div>
           </div>
         </div>
 
@@ -986,6 +1255,52 @@
             </div>
           </div>
         </div>
+        <div class="crm-panel-card" style="margin-top:14px;">
+          <h3 style="margin:0 0 10px 0;font-size:1rem;">📊 Relatórios do CRM</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;">
+            <div class="field" style="min-width:150px;">
+              <label>Período</label>
+              <select id="crm-rel-periodo" onchange="alternarDatasRelatorioCrm()">
+                <option value="hoje">Hoje</option>
+                <option value="7dias">Últimos 7 dias</option>
+                <option value="mes" selected>Mês atual</option>
+                <option value="intervalo">Intervalo personalizado</option>
+              </select>
+            </div>
+            <div class="field" id="campo-crm-rel-inicio" style="display:none;min-width:150px;">
+              <label>Data inicial</label>
+              <input type="date" id="crm-rel-inicio" />
+            </div>
+            <div class="field" id="campo-crm-rel-fim" style="display:none;min-width:150px;">
+              <label>Data final</label>
+              <input type="date" id="crm-rel-fim" />
+            </div>
+            <div class="field" style="min-width:150px;">
+              <label>Vendedor</label>
+              <select id="crm-rel-vendedor">
+                <option value="TODOS">Todos os vendedores</option>
+                <option value="Ewerton">Ewerton</option>
+                <option value="Alexandre">Alexandre</option>
+                <option value="Paulo">Paulo</option>
+                <option value="Yan">Yan</option>
+              </select>
+            </div>
+            <button type="button" class="crm-btn-dark" onclick="exportarRelatorioCrm('csv')">⬇️ Excel (.csv)</button>
+            <button type="button" class="crm-btn-pdf" onclick="exportarRelatorioCrm('pdf')">📄 PDF</button>
+          </div>
+          <p style="font-size:0.78rem;color:#78716c;margin:8px 0 0;">Relatório de negócios do CRM (todas as etapas) no período e vendedor selecionados.</p>
+        </div>
+
+        <div class="crm-panel-card" style="margin-top:14px;">
+          <h3 style="margin:0 0 4px 0;font-size:1rem;">❌ Motivos de perda (objeções)</h3>
+          <p style="font-size:0.78rem;color:#78716c;margin:0 0 10px;">Somente negócios marcados como Perdidos. O motivo é registrado ao mover o negócio para Perdido.</p>
+          <div class="table-wrapper">
+            <table class="crm-table" style="min-width:420px;">
+              <thead><tr><th>Motivo</th><th class="num">Perdidos</th><th class="num">Valor perdido (R$)</th></tr></thead>
+              <tbody id="tbody-objecoes"></tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
       <!-- VIEW 2: NEGÓCIOS -->
@@ -999,6 +1314,7 @@
             <span id="monday-sla-aviso" style="font-size:0.8rem;font-weight:700;color:#b91c1c;"></span>
             <button type="button" class="crm-btn-pdf" style="padding:5px 12px;min-height:30px;font-size:0.78rem;" onclick="document.getElementById('input-pdf-og1').click()">📄 Importar PDF OG1</button>
             <button type="button" class="crm-btn-soft" style="padding:5px 12px;min-height:30px;font-size:0.78rem;" onclick="abrirModalNovoNegocio()">+ Adicionar Item ao Quadro</button>
+            <button type="button" class="crm-btn-soft" style="padding:5px 12px;min-height:30px;font-size:0.78rem;" onclick="aplicarTemperaturaAutomaticaCrm()" title="Recalcula a temperatura dos negócios abertos: QUENTE até 3 dias parado e valor a partir de R$ 500 (ou a partir de R$ 2.000 em até 7 dias); FRIO com 15+ dias sem resposta; demais MORNO.">🌡️ Temperatura automática</button>
           </div>
         </div>
 
@@ -1103,6 +1419,21 @@
             </table>
           </div>
         </div>
+        <div class="crm-panel-card" style="margin-top:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+            <h3 style="margin:0;font-size:1rem;">🔔 Lembretes — clientes sem contato</h3>
+            <label style="font-size:0.82rem;font-weight:700;">Sem contato há
+              <input type="number" id="crm-followup-dias" min="1" max="180" value="14" style="width:70px;display:inline-block;" onchange="salvarConfigFollowupCrm()" /> dias
+            </label>
+          </div>
+          <p style="font-size:0.78rem;color:#78716c;margin:0 0 10px;">Sem contato = sem compra nem interação registrada há X dias. Padrão: 14 dias (ajustável aqui, salvo neste aparelho).</p>
+          <div class="table-wrapper">
+            <table class="crm-table">
+              <thead><tr><th>Cliente</th><th>Última compra</th><th>Sem contato há</th><th class="num">Total comprado</th><th>Ação</th></tr></thead>
+              <tbody id="tbody-crm-followup"></tbody>
+            </table>
+          </div>
+        </div>
       </section>
     </main>
   </div>
@@ -1122,6 +1453,7 @@
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button type="button" id="drawer-btn-wpp" class="kcard-btn kcard-btn-wpp" style="padding:8px 12px;font-size:0.8rem;">💬 Chamar no WhatsApp</button>
         <button type="button" id="drawer-btn-fechar" class="kcard-btn kcard-btn-move" style="padding:8px 12px;font-size:0.8rem;">✅ Marcar Fechado</button>
+        <button type="button" class="kcard-btn kcard-btn-move" style="padding:8px 12px;font-size:0.8rem;" onclick="abrirHistoricoClienteAtual()">📜 Histórico completo</button>
       </div>
 
       <form id="form-drawer-nota" style="display:flex;flex-direction:column;gap:8px;">
@@ -1223,6 +1555,16 @@
             </select>
           </div>
         </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="field">
+            <label>Validade da proposta (dias)</label>
+            <input type="number" id="nn-validade" min="1" max="90" value="7" />
+          </div>
+          <div class="field">
+            <label>&nbsp;</label>
+            <span style="font-size:0.76rem;color:#78716c;">Vale para propostas: o CRM avisa quando vencer. Padrão: 7 dias.</span>
+          </div>
+        </div>
         <div class="field">
           <label>Tipo de Saída (se fechar)</label>
           <select id="nn-saida">
@@ -1243,6 +1585,32 @@
           <button type="submit" class="crm-btn-dark">Salvar no CRM</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: HISTÓRICO COMPLETO DO CLIENTE (CRM) -->
+  <div id="modal-historico-cliente" class="crm-modal-backdrop">
+    <div class="crm-modal" style="max-width:640px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div>
+          <h3 id="hist-cliente-nome">Histórico do cliente</h3>
+          <span id="hist-cliente-sub" style="font-size:0.8rem;color:#57534e;font-weight:700;"></span>
+        </div>
+        <button type="button" class="crm-btn-soft" onclick="fecharHistoricoCliente()">✕</button>
+      </div>
+      <div id="hist-cliente-feed" class="timeline-feed" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: CONFIRMAR AÇÃO (CRM — substitui o confirm() do navegador no CRM) -->
+  <div id="modal-confirmar-crm" class="crm-modal-backdrop">
+    <div class="crm-modal" style="max-width:420px;">
+      <h3>Confirmar</h3>
+      <p id="confirm-crm-msg" style="font-size:0.9rem;color:#57534e;"></p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+        <button type="button" class="crm-btn-soft" id="confirm-crm-cancel">Cancelar</button>
+        <button type="button" class="crm-btn-dark" id="confirm-crm-ok" style="background:#DC2626;">Confirmar exclusão</button>
+      </div>
     </div>
   </div>
   <script>
@@ -2577,7 +2945,7 @@
 
         document.getElementById('modal-novo-negocio').classList.add('open');
       } catch (err) {
-        alert('Não foi possível ler este PDF do OG1. Detalhe: ' + (err.message || err));
+        mostrarToastCrm('Não foi possível ler este PDF do OG1. Detalhe: ' + (err.message || err), 'erro');
       } finally {
         e.target.value = '';
       }
@@ -2597,6 +2965,7 @@
 
     async function sincronizarDadosCRM() {
       const dot = document.getElementById('crm-sync-dot');
+      if (document.body.classList.contains('crm-mode')) mostrarSkeletonCrm();
       try {
         const resp = await fetch(`${SUPABASE_REST_URL}/${SUPABASE_CRM_TABLE}?select=*&order=id.desc`, {
           method: 'GET', headers: headersSupabase()
@@ -2627,11 +2996,15 @@
     }
 
     async function excluirRegistroCrm(id) {
-      if (!confirm('Remover este registro do CRM?')) return;
+      const item = vendasCrmCache.find(r => r.id === id);
+      const nome = item ? item.cliente : 'este registro';
+      const ok = await confirmarAcaoCrm(`Remover o registro de "${nome}" do CRM? Esta ação não pode ser desfeita.`);
+      if (!ok) return;
       vendasCrmCache = vendasCrmCache.filter(r => r.id !== id);
       salvarCacheCrmLocal();
       if (drawerNegocioId === id) fecharDrawerNegocio();
       renderizarCRM();
+      mostrarToastCrm('Registro removido do CRM.', 'sucesso');
       try {
         await fetch(`${SUPABASE_REST_URL}/${SUPABASE_CRM_TABLE}?id=eq.${id}`, { method: 'DELETE', headers: headersSupabase() });
       } catch { /* ignora */ }
@@ -2675,6 +3048,7 @@
 
     document.getElementById('btn-abrir-crm').addEventListener('click', () => {
       document.body.classList.add('crm-mode');
+      restaurarFiltrosCrm();
       atualizarVisualVendedor();
       if (!vendedorAtivo) abrirModalVendedor();
       renderizarCRM();
@@ -2715,6 +3089,7 @@
       const [t, sub] = titulos[viewName] || titulos['visao-geral'];
       document.getElementById('crm-view-title').textContent = t;
       document.getElementById('crm-view-subtitle').textContent = sub;
+      salvarFiltrosCrm();
       renderizarCRM();
     }
 
@@ -2781,6 +3156,7 @@
 
       if (tipoSaida === 'ENTREGA LOJA') novoRegistro.romaneio_id = await enviarVendaCrmParaRomaneio(novoRegistro);
       await salvarRegistroCrmNoBanco(novoRegistro);
+      mostrarToastCrm('Venda registrada no CRM (Balcão Express).', 'sucesso');
 
       document.getElementById('bx-codigo').value = '';
       document.getElementById('bx-cliente').value = '';
@@ -2851,7 +3227,9 @@
       };
 
       if (etapa === 'FECHAMENTO' && tipoSaida === 'ENTREGA LOJA') registro.romaneio_id = await enviarVendaCrmParaRomaneio(registro);
+      salvarValidadeProposta(registro.id, Number(document.getElementById('nn-validade').value) || CRM_VALIDADE_PADRAO_DIAS);
       await salvarRegistroCrmNoBanco(registro);
+      mostrarToastCrm(etapa === 'FECHAMENTO' ? 'Venda registrada no CRM.' : 'Negócio salvo no CRM.', 'sucesso');
       fecharModalNovoNegocio();
       ativarViewCRM('negocios');
     });
@@ -2905,6 +3283,7 @@
       const novaEntrada = { autor: vendedorAtivo || 'Ewerton', dataHora: `${formatarDataBR(obterDataHojeLocal())} ${obterHoraAtualBR().slice(0, 5)}`, texto };
       document.getElementById('drawer-nova-nota').value = '';
       await salvarRegistroCrmNoBanco({ ...item, notas_timeline: [novaEntrada, ...notasAtuais] });
+      mostrarToastCrm('Nota publicada na linha do tempo.', 'sucesso');
       abrirDrawerNegocio(drawerNegocioId);
     });
 
@@ -3106,6 +3485,10 @@
       document.getElementById('kpi-inativos-crm').textContent = `${qtdCurvaA} / ${inativos.length}`;
       document.getElementById('kpi-curva-a-sub').textContent = `${qtdCurvaA} Curva A • ${inativos.length} inativos (+45d)`;
 
+      atualizarKpisHojeCrm(vendasFiltradas, listaClientesConsolidada);
+      renderizarObjecoesCrm(vendasFiltradas);
+      renderizarFollowupCrm(listaClientesConsolidada);
+
       const top10Clientes = compradoresAtivos.slice(0, 10);
       document.getElementById('tbody-ranking-clientes').innerHTML = top10Clientes.length
         ? top10Clientes.map(c => `<tr><td><strong>#${c.rank}</strong></td><td><strong>${escaparHTML(c.nome)}</strong></td><td><span class="abc-badge abc-${c.curvaABC}">Classe ${c.curvaABC}</span></td><td class="num">${c.qtdCompras}</td><td class="num">${formatarMoeda(c.ticketMedio)}</td><td>${escaparHTML(c.textoFrequencia)}</td><td class="num"><strong>${formatarMoeda(c.totalComprado)}</strong></td></tr>`).join('')
@@ -3137,11 +3520,11 @@
 
             return `
               <tr>
-                <td><div class="monday-item-link" onclick="abrirDrawerNegocio(${item.id})"><span>${escaparHTML(item.cliente)} ${seloDocOg1} ${seloAtraso}</span><span style="font-size:0.72rem;color:#78716c;background:#f2ece1;padding:2px 7px;border-radius:999px;">💬 ${qtdNotas}</span></div></td>
+                <td><div class="monday-item-link" onclick="abrirDrawerNegocio(${item.id})"><span>${destacarTermoCrm(escaparHTML(item.cliente), buscaGlobal)} ${seloDocOg1} ${seloAtraso} ${seloValidadeProposta(item)}</span><span style="font-size:0.72rem;color:#78716c;background:#f2ece1;padding:2px 7px;border-radius:999px;">💬 ${qtdNotas}</span></div></td>
                 <td><div class="monday-cell-pad"><strong>${escaparHTML(item.vendedor || 'Ewerton')}</strong></div></td>
                 <td><div class="monday-cell-pad"><span class="kcard-cat">${escaparHTML(item.categoria || 'GERAL')}</span></div></td>
                 <td><select class="monday-status-cell st-bg-${item.etapa_kanban}" onchange="moverEtapaKanban(${item.id}, this.value)"><option value="NEGOCIACAO" ${item.etapa_kanban === 'NEGOCIACAO' ? 'selected' : ''}>Negociação</option><option value="PROPOSTA" ${item.etapa_kanban === 'PROPOSTA' ? 'selected' : ''}>Proposta enviada</option><option value="QUALIFICACAO" ${item.etapa_kanban === 'QUALIFICACAO' ? 'selected' : ''}>Qualificação</option><option value="FECHAMENTO" ${item.etapa_kanban === 'FECHAMENTO' ? 'selected' : ''}>Fechado ✓</option><option value="PERDIDO" ${item.etapa_kanban === 'PERDIDO' ? 'selected' : ''}>Perdido ✕</option></select></td>
-                <td><select class="monday-status-cell temp-bg-${tempAtual}" onchange="alterarTemperaturaNegocio(${item.id}, this.value)"><option value="QUENTE" ${tempAtual === 'QUENTE' ? 'selected' : ''}>🔥 Quente</option><option value="MORNO" ${tempAtual === 'MORNO' ? 'selected' : ''}>🌤️ Morno</option><option value="FRIO" ${tempAtual === 'FRIO' ? 'selected' : ''}>❄️ Frio</option></select></td>
+                <td><select class="monday-status-cell temp-bg-${tempAtual}" onchange="alterarTemperaturaNegocio(${item.id}, this.value)"><option value="QUENTE" ${tempAtual === 'QUENTE' ? 'selected' : ''}>🔥 Quente</option><option value="MORNO" ${tempAtual === 'MORNO' ? 'selected' : ''}>🌤️ Morno</option><option value="FRIO" ${tempAtual === 'FRIO' ? 'selected' : ''}>❄️ Frio</option></select><div style="font-size:0.68rem;color:#78716c;text-align:center;padding:2px 0;">Auto: ${calcularTemperaturaAutomatica(item)}</div></td>
                 <td><div class="monday-cell-pad num"><strong>${formatarMoeda(item.valor)}</strong></div></td>
                 <td><div class="monday-cell-pad">${formatarDataBR(item.data)}</div></td>
                 <td><div class="monday-cell-pad" style="display:flex;gap:5px;"><button type="button" class="kcard-btn kcard-btn-wpp" onclick="abrirWhatsAppDesktop('${escaparHTML(item.telefone || '')}', '${escaparHTML(item.cliente)}', '${escaparHTML(msgWpp)}', 'FOLLOW-UP')">💬 Wpp</button><button type="button" class="kcard-btn kcard-btn-del" onclick="excluirRegistroCrm(${item.id})">✕</button></div></td>
@@ -3166,7 +3549,7 @@
           return `
             <div class="kanban-card" draggable="true" ondragstart="iniciarDragCard(event, ${card.id})">
               <div class="kcard-top"><span class="kcard-cat">${escaparHTML(card.categoria || 'GERAL')}</span><span class="kcard-seller">${escaparHTML(card.vendedor || 'Ewerton')}</span></div>
-              <div class="kcard-client" onclick="abrirDrawerNegocio(${card.id})">${escaparHTML(card.cliente)}</div>
+              <div class="kcard-client" onclick="abrirDrawerNegocio(${card.id})">${destacarTermoCrm(escaparHTML(card.cliente), buscaGlobal)}</div>
               <div class="kcard-val">${formatarMoeda(card.valor)}</div>
               <div class="kcard-meta">${formatarDataBR(card.data)}${card.observacao ? ' • ' + escaparHTML(card.observacao) : ''}</div>
               <div class="kcard-actions"><button type="button" class="kcard-btn kcard-btn-wpp" onclick="abrirWhatsAppDesktop('${escaparHTML(card.telefone || '')}', '${escaparHTML(card.cliente)}', '${escaparHTML(msgWpp)}', 'FOLLOW-UP')">💬 WhatsApp</button>${prox ? `<button type="button" class="kcard-btn kcard-btn-move" onclick="moverEtapaKanban(${card.id}, '${prox.dest}')">${prox.label}</button>` : ''}<button type="button" class="kcard-btn kcard-btn-del" onclick="excluirRegistroCrm(${card.id})">✕</button></div>
@@ -3194,7 +3577,7 @@
           <tr>
             <td><strong>${c.rank ? '#' + c.rank : '-'}</strong></td>
             <td>${escaparHTML(c.codigo)}</td>
-            <td><strong>${escaparHTML(c.nome)}</strong></td>
+            <td><strong>${destacarTermoCrm(escaparHTML(c.nome), buscaGlobal)}</strong></td>
             <td>${badgeABC}</td>
             <td class="num">${c.qtdCompras}</td>
             <td class="num">${formatarMoeda(c.ticketMedio)}</td>
@@ -3221,6 +3604,387 @@
           </tr>`;
       }).join('');
     }
+
+
+    /* ============================================================
+       CRM PROFISSIONAL v2 — SOMENTE CRM (não toca o romaneio)
+       1. Modo escuro do CRM (botão na topbar, salvo localmente)
+       2. Skeleton de carregamento do CRM
+       3. Toasts no lugar de alert() no CRM
+       4. Busca com destaque + filtros salvos
+       5. KPIs do dia  6. Histórico do cliente  7. Follow-up
+       8. Relatórios PDF/Excel  9. Temperatura automática
+       10. Validade da proposta  11. Relatório de objeções
+       12. Confirmar antes de excluir  13. Backup do CRM
+       ============================================================ */
+    const CRM_DARK_KEY = 'acoforte_crm_dark_v1';
+    const CRM_FILTROS_KEY = 'acoforte_crm_filtros_v1';
+    const CRM_FOLLOWUP_KEY = 'acoforte_crm_followup_dias_v1';
+    const CRM_VALIDADE_KEY = 'acoforte_crm_validade_v1';
+    const CRM_FOLLOWUP_DIAS_PADRAO = 14; /* dias sem contato p/ lembrete (ajustável na tela Radar) */
+    const CRM_VALIDADE_PADRAO_DIAS = 7; /* validade padrão da proposta, em dias */
+
+    /* --- 3. Toasts --- */
+    function mostrarToastCrm(mensagem, tipo = 'sucesso') {
+      const box = document.getElementById('crm-toast-container');
+      if (!box) return;
+      const el = document.createElement('div');
+      el.className = `crm-toast ${tipo}`;
+      el.textContent = mensagem;
+      box.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .3s'; }, 3600);
+      setTimeout(() => el.remove(), 4000);
+    }
+
+    /* --- 12. Modal de confirmação do CRM (substitui confirm() no CRM) --- */
+    let _confirmCrmResolver = null;
+    function confirmarAcaoCrm(mensagem) {
+      return new Promise(resolve => {
+        _confirmCrmResolver = resolve;
+        document.getElementById('confirm-crm-msg').textContent = mensagem;
+        document.getElementById('modal-confirmar-crm').classList.add('open');
+      });
+    }
+    document.getElementById('confirm-crm-ok').addEventListener('click', () => {
+      document.getElementById('modal-confirmar-crm').classList.remove('open');
+      if (_confirmCrmResolver) { _confirmCrmResolver(true); _confirmCrmResolver = null; }
+    });
+    document.getElementById('confirm-crm-cancel').addEventListener('click', () => {
+      document.getElementById('modal-confirmar-crm').classList.remove('open');
+      if (_confirmCrmResolver) { _confirmCrmResolver(false); _confirmCrmResolver = null; }
+    });
+
+    /* --- 1. Modo escuro do CRM --- */
+    function aplicarTemaCrm(escuro) {
+      document.body.classList.toggle('crm-dark', escuro);
+      const btn = document.getElementById('btn-crm-tema');
+      if (btn) btn.textContent = escuro ? '☀️ Claro' : '🌙 Escuro';
+    }
+    document.getElementById('btn-crm-tema').addEventListener('click', () => {
+      const novo = !document.body.classList.contains('crm-dark');
+      try { localStorage.setItem(CRM_DARK_KEY, novo ? '1' : '0'); } catch { /* ignora */ }
+      aplicarTemaCrm(novo);
+    });
+    try { aplicarTemaCrm(localStorage.getItem(CRM_DARK_KEY) === '1'); } catch { /* ignora */ }
+
+    /* --- 2. Skeleton de carregamento do CRM --- */
+    function mostrarSkeletonCrm() {
+      ['kpi-fechado-crm', 'kpi-romaneio-mes', 'kpi-ticket-medio', 'kpi-aberto-crm', 'kpi-inativos-crm',
+       'kpi-hoje-vendas', 'kpi-hoje-ticket', 'kpi-hoje-novos', 'kpi-hoje-funil'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = '<span class="crm-skeleton">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>';
+      });
+      const linha = '<tr><td colspan="8"><div class="crm-skeleton" style="height:34px;"></div></td></tr>';
+      ['tbody-ranking-clientes', 'tbody-ranking-vendedores', 'tbody-crm-contatos', 'tbody-crm-propostas', 'tbody-objecoes', 'tbody-crm-followup'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = linha + linha;
+      });
+      const monday = document.getElementById('monday-table-container');
+      if (monday) monday.innerHTML = '<div class="crm-skeleton" style="height:120px;"></div>';
+    }
+
+    /* --- 4. Destaque do termo buscado --- */
+    function destacarTermoCrm(textoEscapado, termo) {
+      if (!termo) return textoEscapado;
+      const seguro = String(termo).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      try {
+        return textoEscapado.replace(new RegExp(`(${seguro})`, 'gi'), '<mark class="crm-hl">$1</mark>');
+      } catch { return textoEscapado; }
+    }
+
+    /* --- 4. Filtros salvos do CRM --- */
+    function salvarFiltrosCrm() {
+      try {
+        localStorage.setItem(CRM_FILTROS_KEY, JSON.stringify({
+          view: crmViewAtual,
+          vendedor: document.getElementById('crm-filtro-vendedor').value,
+          busca: document.getElementById('crm-global-search').value,
+          filtroContatos: filtroStatusContatosAtual
+        }));
+      } catch { /* ignora */ }
+    }
+    function restaurarFiltrosCrm() {
+      try {
+        const raw = localStorage.getItem(CRM_FILTROS_KEY);
+        if (!raw) return;
+        const f = JSON.parse(raw) || {};
+        if (f.vendedor) document.getElementById('crm-filtro-vendedor').value = f.vendedor;
+        if (typeof f.busca === 'string') document.getElementById('crm-global-search').value = f.busca;
+        if (f.filtroContatos) filtroStatusContatosAtual = f.filtroContatos;
+        if (f.view && f.view !== crmViewAtual) ativarViewCRM(f.view);
+      } catch { /* ignora */ }
+    }
+    function limparFiltrosCrm() {
+      document.getElementById('crm-global-search').value = '';
+      document.getElementById('crm-filtro-vendedor').value = 'TODOS';
+      filtroStatusContatosAtual = 'COMPRADORES';
+      document.querySelectorAll('#crm-contatos-filtros .crm-btn-soft').forEach(b => b.classList.toggle('active-filter', b.dataset.cfilter === 'COMPRADORES'));
+      try { localStorage.removeItem(CRM_FILTROS_KEY); } catch { /* ignora */ }
+      renderizarCRM();
+      mostrarToastCrm('Filtros do CRM limpos.', 'info');
+    }
+    document.getElementById('crm-filtro-vendedor').addEventListener('change', salvarFiltrosCrm);
+    let _timerBuscaCrm = null;
+    document.getElementById('crm-global-search').addEventListener('input', () => {
+      clearTimeout(_timerBuscaCrm);
+      _timerBuscaCrm = setTimeout(salvarFiltrosCrm, 400);
+    });
+
+    /* --- 9. Temperatura automática do lead ---
+       REGRA (documentada): QUENTE quando parado há até 3 dias e valor
+       a partir de R$ 500, ou valor a partir de R$ 2.000 em até 7 dias;
+       FRIO quando parado há 15 dias ou mais sem resposta;
+       MORNO nos demais casos. Só vale para negócios abertos. */
+    function calcularTemperaturaAutomatica(item) {
+      const dias = calcularDiasEmAberto(item.data);
+      const valor = Number(item.valor || 0);
+      if (dias >= 15) return 'FRIO';
+      if ((dias <= 3 && valor >= 500) || (dias <= 7 && valor >= 2000)) return 'QUENTE';
+      return 'MORNO';
+    }
+    async function aplicarTemperaturaAutomaticaCrm() {
+      const abertos = vendasCrmCache.filter(v => ['QUALIFICACAO', 'PROPOSTA', 'NEGOCIACAO'].includes(v.etapa_kanban));
+      let alterados = 0;
+      for (const item of abertos) {
+        const auto = calcularTemperaturaAutomatica(item);
+        if ((item.temperatura || 'MORNO').toUpperCase() !== auto) {
+          const notasAtuais = Array.isArray(item.notas_timeline) ? item.notas_timeline : [];
+          const nota = { autor: vendedorAtivo || 'Sistema', dataHora: `${formatarDataBR(obterDataHojeLocal())} ${obterHoraAtualBR().slice(0, 5)}`, texto: `Temperatura atualizada automaticamente para ${auto} (regra: dias parado + valor).` };
+          await salvarRegistroCrmNoBanco({ ...item, temperatura: auto, notas_timeline: [nota, ...notasAtuais] });
+          alterados++;
+        }
+      }
+      renderizarCRM();
+      mostrarToastCrm(alterados ? `Temperatura automática aplicada em ${alterados} negócio(s).` : 'Temperaturas já estavam de acordo com a regra.', alterados ? 'sucesso' : 'info');
+    }
+
+    /* --- 10. Validade da proposta (dias, salvo neste aparelho) --- */
+    function _lerMapaValidadeCrm() {
+      try { return JSON.parse(localStorage.getItem(CRM_VALIDADE_KEY) || '{}') || {}; } catch { return {}; }
+    }
+    function obterValidadePropostaDias(id) {
+      return Number(_lerMapaValidadeCrm()[String(id)] || CRM_VALIDADE_PADRAO_DIAS);
+    }
+    function salvarValidadeProposta(id, dias) {
+      try {
+        const mapa = _lerMapaValidadeCrm();
+        mapa[String(id)] = Math.max(1, Math.min(90, Number(dias) || CRM_VALIDADE_PADRAO_DIAS));
+        localStorage.setItem(CRM_VALIDADE_KEY, JSON.stringify(mapa));
+      } catch { /* ignora */ }
+    }
+    function seloValidadeProposta(item) {
+      if ((item.etapa_kanban || '') !== 'PROPOSTA' || !item.data) return '';
+      const validadeDias = obterValidadePropostaDias(item.id);
+      const fimMs = new Date(item.data + 'T12:00:00').getTime() + validadeDias * 86400000;
+      const hojeMs = new Date(obterDataHojeLocal() + 'T12:00:00').getTime();
+      const restantes = Math.floor((fimMs - hojeMs) / 86400000);
+      if (restantes < 0) return `<span class="crm-badge-validade vencida">Vencida há ${-restantes}d</span>`;
+      if (restantes === 0) return `<span class="crm-badge-validade vence-hoje">Vence hoje</span>`;
+      return `<span class="crm-badge-validade">Vence em ${restantes}d</span>`;
+    }
+
+    /* --- 5. KPIs do dia --- */
+    function atualizarKpisHojeCrm(vendasFiltradas, listaClientes) {
+      const elData = document.getElementById('crm-hoje-data');
+      if (elData) elData.textContent = formatarDataBR(hoje);
+      const fechadasHoje = vendasFiltradas.filter(v => v.etapa_kanban === 'FECHAMENTO' && v.data === hoje);
+      const somaHoje = fechadasHoje.reduce((a, i) => a + Number(i.valor || 0), 0);
+      const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      setTxt('kpi-hoje-vendas', formatarMoeda(somaHoje));
+      setTxt('kpi-hoje-vendas-sub', `${fechadasHoje.length} venda(s) hoje`);
+      setTxt('kpi-hoje-ticket', formatarMoeda(fechadasHoje.length ? somaHoje / fechadasHoje.length : 0));
+      setTxt('kpi-hoje-ticket-sub', fechadasHoje.length ? `Média de ${fechadasHoje.length} venda(s)` : 'Sem vendas hoje');
+      const novosHoje = listaClientes.filter(c => c.primeiraCompra === hoje && c.qtdCompras > 0);
+      setTxt('kpi-hoje-novos', String(novosHoje.length));
+      setTxt('kpi-hoje-novos-sub', novosHoje.length ? novosHoje.slice(0, 3).map(c => c.nome).join(', ') : 'Nenhum cliente novo hoje');
+      const abertosHoje = vendasFiltradas.filter(v => ['QUALIFICACAO', 'PROPOSTA', 'NEGOCIACAO'].includes(v.etapa_kanban));
+      const porEtapa = { QUALIFICACAO: 0, PROPOSTA: 0, NEGOCIACAO: 0 };
+      abertosHoje.forEach(v => { if (porEtapa[v.etapa_kanban] !== undefined) porEtapa[v.etapa_kanban]++; });
+      setTxt('kpi-hoje-funil', String(abertosHoje.length));
+      setTxt('kpi-hoje-funil-sub', `${porEtapa.QUALIFICACAO} qualif. • ${porEtapa.PROPOSTA} proposta • ${porEtapa.NEGOCIACAO} negoc.`);
+    }
+
+    /* --- 11. Relatório de objeções (motivos de perda) --- */
+    function renderizarObjecoesCrm(vendasFiltradas) {
+      const el = document.getElementById('tbody-objecoes');
+      if (!el) return;
+      const mapa = {};
+      vendasFiltradas.filter(v => v.etapa_kanban === 'PERDIDO').forEach(v => {
+        const motivo = String(v.motivo_perda || 'SEM MOTIVO INFORMADO').trim().toUpperCase() || 'SEM MOTIVO INFORMADO';
+        if (!mapa[motivo]) mapa[motivo] = { qtd: 0, valor: 0 };
+        mapa[motivo].qtd++;
+        mapa[motivo].valor += Number(v.valor || 0);
+      });
+      const lista = Object.entries(mapa).sort((a, b) => b[1].qtd - a[1].qtd);
+      el.innerHTML = lista.length
+        ? lista.map(([m, d]) => `<tr><td><strong>${escaparHTML(m)}</strong></td><td class="num">${d.qtd}</td><td class="num"><strong>${formatarMoeda(d.valor)}</strong></td></tr>`).join('')
+        : `<tr><td colspan="3" style="text-align:center;color:#78716c;">Nenhum negócio perdido registrado.</td></tr>`;
+    }
+
+    /* --- 7. Lembretes e follow-up --- */
+    function obterFollowupDias() {
+      const salvo = Number(localStorage.getItem(CRM_FOLLOWUP_KEY) || CRM_FOLLOWUP_DIAS_PADRAO);
+      return salvo > 0 ? salvo : CRM_FOLLOWUP_DIAS_PADRAO;
+    }
+    function salvarConfigFollowupCrm() {
+      const input = document.getElementById('crm-followup-dias');
+      const dias = Math.max(1, Math.min(180, Number(input.value) || CRM_FOLLOWUP_DIAS_PADRAO));
+      try { localStorage.setItem(CRM_FOLLOWUP_KEY, String(dias)); } catch { /* ignora */ }
+      input.value = dias;
+      renderizarCRM();
+      mostrarToastCrm(`Lembretes atualizados: sem contato há ${dias} dias.`, 'info');
+    }
+    function renderizarFollowupCrm(listaClientes) {
+      const el = document.getElementById('tbody-crm-followup');
+      if (!el) return;
+      const diasLimite = obterFollowupDias();
+      const lista = listaClientes
+        .filter(c => c.qtdCompras > 0 && c.diasSemComprar !== null && c.diasSemComprar >= diasLimite)
+        .sort((a, b) => b.diasSemComprar - a.diasSemComprar)
+        .slice(0, 20);
+      el.innerHTML = lista.length
+        ? lista.map(c => {
+            const msg = `Olá ${c.nome}, tudo bem? Aqui é ${vendedorAtivo || 'Ewerton'} da Aço Forte! Faz ${c.diasSemComprar} dias desde sua última compra. Precisando de cotação de aço, telhas ou ferragens, é só chamar por aqui!`;
+            return `<tr>
+              <td><strong>${escaparHTML(c.nome)}</strong></td>
+              <td>${c.ultimaCompra ? formatarDataBR(c.ultimaCompra) : '-'}</td>
+              <td><span class="status-recencia rec-inativo">${c.diasSemComprar} dia(s)</span></td>
+              <td class="num"><strong>${formatarMoeda(c.totalComprado)}</strong></td>
+              <td><button type="button" class="kcard-btn kcard-btn-wpp" onclick="abrirWhatsAppDesktop('${escaparHTML(c.telefone || '')}', '${escaparHTML(c.nome)}', '${escaparHTML(msg)}', 'FOLLOW-UP')">💬 Chamar no WhatsApp</button></td>
+            </tr>`;
+          }).join('')
+        : `<tr><td colspan="5" style="text-align:center;color:#78716c;">Nenhum cliente sem contato há ${diasLimite} dias. 👏</td></tr>`;
+    }
+
+    /* --- 6. Histórico completo do cliente --- */
+    function fecharHistoricoCliente() { document.getElementById('modal-historico-cliente').classList.remove('open'); }
+    function abrirHistoricoClienteAtual() {
+      const item = vendasCrmCache.find(r => r.id === drawerNegocioId);
+      if (item) abrirHistoricoCliente(item.cliente);
+    }
+    async function abrirHistoricoCliente(nomeCliente) {
+      const nome = String(nomeCliente || '').trim().toUpperCase();
+      if (!nome) return;
+      document.getElementById('hist-cliente-nome').textContent = nome;
+      const feed = document.getElementById('hist-cliente-feed');
+      feed.innerHTML = '<div class="crm-skeleton" style="height:90px;"></div>';
+      document.getElementById('modal-historico-cliente').classList.add('open');
+
+      const eventos = [];
+      vendasCrmCache.filter(v => (v.cliente || '').toUpperCase() === nome).forEach(v => {
+        eventos.push({ data: v.data || '', tipo: `Negócio • ${v.etapa_kanban || ''}`, texto: `${v.categoria || 'GERAL'} — ${formatarMoeda(v.valor)} • ${v.vendedor || ''}${v.motivo_perda && v.etapa_kanban === 'PERDIDO' ? ` • Motivo: ${v.motivo_perda}` : ''}${v.observacao ? ` • ${v.observacao}` : ''}` });
+        (Array.isArray(v.notas_timeline) ? v.notas_timeline : []).forEach(n => {
+          eventos.push({ data: (n.dataHora || '').slice(6, 10) + '-' + (n.dataHora || '').slice(3, 5) + '-' + (n.dataHora || '').slice(0, 2), tipo: `Nota • ${n.autor || ''}`, texto: n.texto || '' });
+        });
+      });
+      itensCache.filter(r => (r.cliente || '').toUpperCase().trim() === nome).forEach(r => {
+        eventos.push({ data: r.data || '', tipo: 'Entrega (Romaneio)', texto: `Pedido ${r.pedido || ''} • ${r.turno || ''} • ${formatarMoeda(r.valor)} • Status: ${r.statusEntrega || ''}${r.observacao ? ` • ${r.observacao}` : ''}` });
+      });
+      try {
+        const resp = await fetch(`${SUPABASE_REST_URL}/${SUPABASE_CONTATOS_CRM_TABLE}?select=*&cliente=eq.${encodeURIComponent(nome)}&order=id.desc&limit=200`, { method: 'GET', headers: headersSupabase() });
+        if (resp.ok) {
+          const rows = await resp.json();
+          (Array.isArray(rows) ? rows : []).forEach(c => {
+            eventos.push({ data: '', tipo: `Contato • ${c.tipo_abordagem || ''} • ${c.vendedor || ''}`, texto: c.resumo || '' });
+          });
+        }
+      } catch { /* ignora: histórico segue com vendas + entregas */ }
+
+      const totalVendas = vendasCrmCache.filter(v => (v.cliente || '').toUpperCase() === nome && v.etapa_kanban === 'FECHAMENTO').reduce((a, i) => a + Number(i.valor || 0), 0);
+      document.getElementById('hist-cliente-sub').textContent = `${eventos.length} registro(s) • Total fechado: ${formatarMoeda(totalVendas)}`;
+      eventos.sort((a, b) => (b.data || '').localeCompare(a.data || ''));
+      feed.innerHTML = eventos.length
+        ? eventos.map(e => `<div class="timeline-item"><div class="timeline-meta"><span>${escaparHTML(e.tipo)}</span><span>${e.data ? formatarDataBR(e.data) : ''}</span></div><div class="timeline-text">${escaparHTML(e.texto)}</div></div>`).join('')
+        : `<div style="font-size:0.85rem;color:#78716c;text-align:center;padding:20px;">Nenhum registro encontrado para este cliente.</div>`;
+    }
+
+    /* --- 8. Relatórios do CRM (PDF/Excel por período e vendedor) --- */
+    function alternarDatasRelatorioCrm() {
+      const periodo = document.getElementById('crm-rel-periodo').value;
+      const mostrar = periodo === 'intervalo';
+      document.getElementById('campo-crm-rel-inicio').style.display = mostrar ? 'flex' : 'none';
+      document.getElementById('campo-crm-rel-fim').style.display = mostrar ? 'flex' : 'none';
+    }
+    function obterRegistrosRelatorioCrm() {
+      const periodo = document.getElementById('crm-rel-periodo').value;
+      const vendedor = document.getElementById('crm-rel-vendedor').value;
+      let inicio = hoje, fim = hoje;
+      if (periodo === '7dias') {
+        const d = new Date(hoje + 'T12:00:00'); d.setDate(d.getDate() - 6);
+        inicio = d.toISOString().slice(0, 10);
+      } else if (periodo === 'mes') {
+        inicio = hoje.slice(0, 7) + '-01';
+      } else if (periodo === 'intervalo') {
+        inicio = document.getElementById('crm-rel-inicio').value || hoje;
+        fim = document.getElementById('crm-rel-fim').value || hoje;
+      }
+      return vendasCrmCache
+        .filter(v => (v.data || '') >= inicio && (v.data || '') <= fim && (vendedor === 'TODOS' || (v.vendedor || 'Ewerton') === vendedor))
+        .sort((a, b) => (a.data || '').localeCompare(b.data || ''));
+    }
+    function baixarArquivoTextoCrm(nomeArquivo, conteudo, tipoMime) {
+      const blob = new Blob([conteudo], { type: tipoMime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = nomeArquivo;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    function exportarRelatorioCrm(tipo) {
+      const registros = obterRegistrosRelatorioCrm();
+      if (!registros.length) { mostrarToastCrm('Nenhum registro do CRM no período/vendedor selecionado.', 'info'); return; }
+      const periodo = document.getElementById('crm-rel-periodo').value;
+      const vendedor = document.getElementById('crm-rel-vendedor').value;
+      const sufixo = `${periodo}_${vendedor === 'TODOS' ? 'todos' : vendedor.toLowerCase()}_${hoje}`;
+      if (tipo === 'csv') {
+        const cab = ['Data', 'Vendedor', 'Cliente', 'Categoria', 'Etapa', 'Temperatura', 'Valor (R$)', 'Tipo Saída', 'Motivo Perda'];
+        const linhas = registros.map(v => [
+          formatarDataBR(v.data || ''), v.vendedor || '', v.cliente || '', v.categoria || '', v.etapa_kanban || '',
+          v.temperatura || '', String(Number(v.valor || 0)).replace('.', ','),
+          v.tipo_saida || '', v.motivo_perda || ''
+        ].map(c => `"${String(c).replace(/"/g, '""')}"`).join(';'));
+        baixarArquivoTextoCrm(`relatorio_crm_${sufixo}.csv`, '\uFEFF' + cab.map(c => `"${c}"`).join(';') + '\r\n' + linhas.join('\r\n'), 'text/csv;charset=utf-8');
+        mostrarToastCrm(`Relatório Excel exportado (${registros.length} registro(s)).`, 'sucesso');
+        return;
+      }
+      const total = registros.reduce((a, i) => a + Number(i.valor || 0), 0);
+      const win = window.open('', '_blank');
+      if (!win) { mostrarToastCrm('O navegador bloqueou a janela do PDF. Libere pop-ups e tente de novo.', 'erro'); return; }
+      win.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Relatório CRM — Aço Forte</title><style>body{font-family:Arial,sans-serif;padding:24px;color:#111}h1{font-size:18px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #999;padding:6px 8px;text-align:left}th{background:#eee}.num{text-align:right}</style></head><body><h1>Relatório CRM — Aço Forte</h1><p>Período: ${periodo} • Vendedor: ${vendedor} • Registros: ${registros.length} • Total: ${formatarMoeda(total)}</p><table><thead><tr><th>Data</th><th>Vendedor</th><th>Cliente</th><th>Categoria</th><th>Etapa</th><th class="num">Valor (R$)</th></tr></thead><tbody>${registros.map(v => `<tr><td>${formatarDataBR(v.data || '')}</td><td>${escaparHTML(v.vendedor || '')}</td><td>${escaparHTML(v.cliente || '')}</td><td>${escaparHTML(v.categoria || '')}</td><td>${escaparHTML(v.etapa_kanban || '')}</td><td class="num">${formatarMoeda(v.valor)}</td></tr>`).join('')}</tbody></table><p style="font-size:11px;color:#555">Gerado em ${formatarDataBR(hoje)} — CRM Aço Forte</p><script>window.onload=function(){window.print();}<\/script></body></html>`);
+      win.document.close();
+      mostrarToastCrm(`Relatório PDF gerado (${registros.length} registro(s)).`, 'sucesso');
+    }
+
+    /* --- 13. Backup completo do CRM em um clique --- */
+    async function baixarBackupCrm() {
+      mostrarToastCrm('Gerando backup do CRM...', 'info');
+      let contatos = [];
+      try {
+        const resp = await fetch(`${SUPABASE_REST_URL}/${SUPABASE_CONTATOS_CRM_TABLE}?select=*&order=id.desc&limit=1000`, { method: 'GET', headers: headersSupabase() });
+        if (resp.ok) contatos = await resp.json();
+      } catch { /* segue sem o histórico de contatos */ }
+      const backup = {
+        gerado_em: new Date().toISOString(),
+        app: 'CRM Aço Forte — controle-romaneio-diario',
+        vendas_crm: vendasCrmCache,
+        clientes: Object.values(mapaClientes),
+        historico_contatos_crm: Array.isArray(contatos) ? contatos : [],
+        meta_mensal: metaMensalLoja,
+        followup_dias: obterFollowupDias()
+      };
+      baixarArquivoTextoCrm(`backup_crm_acoforte_${hoje}.json`, JSON.stringify(backup, null, 2), 'application/json');
+      mostrarToastCrm(`Backup do CRM exportado (${vendasCrmCache.length} negócio(s)).`, 'sucesso');
+    }
+
+    /* --- Init v2: datas do relatório + dias de follow-up salvos --- */
+    (function initCrmV2() {
+      const ini = document.getElementById('crm-rel-inicio');
+      const fim = document.getElementById('crm-rel-fim');
+      if (ini) ini.value = hoje;
+      if (fim) fim.value = hoje;
+      const fup = document.getElementById('crm-followup-dias');
+      if (fup) fup.value = obterFollowupDias();
+    })();
 
     inicializarDados();
 
