@@ -663,6 +663,7 @@
       <button type="button" class="tab-btn" data-tab="tab-turnos">2. Turnos (Manhã / Tarde)</button>
       <button type="button" class="tab-btn" data-tab="tab-impressao">3. Impressão Diária</button>
       <button type="button" class="tab-btn" data-tab="tab-excel">4. Exportar para Excel</button>
+      <button type="button" class="tab-btn" data-tab="tab-voltou">5. Voltou sem entregar</button>
     </div>
 
     <!-- ABA 1: LANÇAMENTO -->
@@ -1001,6 +1002,48 @@
         <button type="button" id="btn-backup-restaurar" class="secondary">Restaurar Backup</button>
         <input type="file" id="input-backup-arquivo" accept=".json" style="display: none;" aria-label="Selecionar arquivo de backup JSON" />
       </div>
+    </section>
+    <!-- ABA 5: VOLTOU SEM ENTREGAR (observação interna, não imprime) -->
+    <section id="tab-voltou" class="tab-panel no-print">
+      <p style="margin:0 0 12px;"><strong>Observação interna:</strong> mercadoria que voltou sem ser entregue. Este lançamento <strong>não sai na impressão</strong> do romaneio do dia e fica como pendência até ser entregue ou devolvido ao estoque.</p>
+      <form id="form-voltou" novalidate>
+        <div class="form-grid">
+          <div class="field"><label for="voltou-data">Data da volta *</label><input type="date" id="voltou-data" required /></div>
+          <div class="field"><label for="voltou-cliente">Cliente *</label><input type="text" id="voltou-cliente" placeholder="Nome do cliente" required /></div>
+          <div class="field"><label for="voltou-produto">Produto *</label><input type="text" id="voltou-produto" placeholder="Produto que voltou" required /></div>
+          <div class="field"><label for="voltou-quantidade">Quantidade *</label><input type="number" id="voltou-quantidade" min="0" step="any" placeholder="Ex.: 10" required /></div>
+          <div class="field"><label for="voltou-motivo">Motivo da volta *</label>
+            <select id="voltou-motivo" required>
+              <option value="">Selecione</option>
+              <option value="Cliente ausente">Cliente ausente</option>
+              <option value="Endereço errado">Endereço errado</option>
+              <option value="Recusou">Recusou</option>
+              <option value="Avaria">Avaria</option>
+              <option value="Outro">Outro</option>
+            </select></div>
+          <div class="field"><label for="voltou-recebido">Recebido de volta por</label><input type="text" id="voltou-recebido" placeholder="Quem recebeu na loja" /></div>
+          <div class="field"><label for="voltou-obs">Observação</label><input type="text" id="voltou-obs" placeholder="Observação livre" /></div>
+        </div>
+        <div class="actions">
+          <button type="submit" class="primary">Lançar volta</button>
+          <span id="voltou-feedback" class="feedback"></span>
+        </div>
+      </form>
+      <div class="form-grid" style="margin-top:16px;">
+        <div class="field"><label for="voltou-filtro">Mostrar</label>
+          <select id="voltou-filtro">
+            <option value="pendentes">Pendências (ainda não entregues)</option>
+            <option value="resolvidos">Resolvidos</option>
+            <option value="todos">Todos</option>
+          </select></div>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Data da volta</th><th>Cliente</th><th>Produto</th><th>Qtd.</th><th>Motivo</th><th>Recebido por</th><th>Observação</th><th>Situação</th><th class="no-print">Ações</th></tr></thead>
+          <tbody id="tbody-voltou"></tbody>
+        </table>
+      </div>
+      <div class="summary"><span id="voltou-resumo">Pendências: 0</span></div>
     </section>
   </div>
 
@@ -4006,5 +4049,6 @@
     window.addEventListener('appinstalled', () => { btnInstalarPwa.style.display = 'none'; });
   </script>
 <script src="./crm-melhorias.js" defer></script>
+<script src="./voltou-sem-entregar.js" defer></script>
 </body>
 </html>
