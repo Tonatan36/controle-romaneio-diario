@@ -1005,36 +1005,14 @@
     </section>
     <!-- ABA 5: VOLTOU SEM ENTREGAR (observação interna, não imprime) -->
     <section id="tab-voltou" class="tab-panel no-print">
-      <p style="margin:0 0 12px;"><strong>Observação interna:</strong> voltou sem entregar? Lança rápido aqui. <strong>Não sai na impressão</strong> e fica como pendência até entregar ou devolver ao estoque.</p>
-      <form id="form-voltou" novalidate>
-        <div class="form-grid">
-          <div class="field"><label for="voltou-cliente">Cliente *</label><input type="text" id="voltou-cliente" placeholder="Nome do cliente" required /></div>
-          <div class="field"><label for="voltou-produto">O que voltou *</label><input type="text" id="voltou-produto" placeholder="Ex.: 5 vergalhão 10mm" required /></div>
-          <div class="field"><label for="voltou-motivo">Motivo</label>
-            <select id="voltou-motivo" required>
-              <option value="Cliente ausente">Cliente ausente</option>
-              <option value="Endereço errado">Endereço errado</option>
-              <option value="Recusou">Recusou</option>
-              <option value="Avaria">Avaria</option>
-              <option value="Outro">Outro</option>
-            </select></div>
-        </div>
-        <div class="actions">
-          <button type="submit" class="primary">Lançar volta</button>
-          <span id="voltou-feedback" class="feedback"></span>
-        </div>
-      </form>
-      <div class="form-grid" style="margin-top:16px;">
-        <div class="field"><label for="voltou-filtro">Mostrar</label>
-          <select id="voltou-filtro">
-            <option value="pendentes">Pendências (ainda não entregues)</option>
-            <option value="resolvidos">Resolvidos</option>
-            <option value="todos">Todos</option>
-          </select></div>
+      <p style="margin:0 0 12px;"><strong>Voltou sem entregar?</strong> A lista já abre com o que foi lançado no romaneio. Quem recebeu só escreve a <strong>observação do porquê não foi entregue</strong> e clica em Salvar. <strong>Não sai na impressão</strong> e fica como pendência — inclusive com selo na aba do romaneio — até atualizar a entrega.</p>
+      <div class="actions">
+        <button type="button" id="btn-voltou-atualizar" class="secondary">Atualizar lista</button>
+        <span id="voltou-feedback" class="feedback"></span>
       </div>
       <div class="table-wrapper">
         <table>
-          <thead><tr><th>Data</th><th>Cliente</th><th>O que voltou</th><th>Motivo</th><th>Situação</th><th class="no-print">Ações</th></tr></thead>
+          <thead><tr><th>Nº Pedido</th><th>Cliente</th><th>Motorista</th><th>Observação: por que não foi entregue?</th><th>Situação</th><th class="no-print">Ações</th></tr></thead>
           <tbody id="tbody-voltou"></tbody>
         </table>
       </div>
