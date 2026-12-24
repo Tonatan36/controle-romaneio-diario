@@ -663,6 +663,7 @@
       <button type="button" class="tab-btn" data-tab="tab-turnos">2. Turnos (Manhã / Tarde)</button>
       <button type="button" class="tab-btn" data-tab="tab-impressao">3. Impressão Diária</button>
       <button type="button" class="tab-btn" data-tab="tab-excel">4. Exportar para Excel</button>
+      <button type="button" class="tab-btn" data-tab="tab-voltou">5. Voltou sem entregar</button>
     </div>
 
     <!-- ABA 1: LANÇAMENTO -->
@@ -1001,6 +1002,21 @@
         <button type="button" id="btn-backup-restaurar" class="secondary">Restaurar Backup</button>
         <input type="file" id="input-backup-arquivo" accept=".json" style="display: none;" aria-label="Selecionar arquivo de backup JSON" />
       </div>
+    </section>
+    <!-- ABA 5: VOLTOU SEM ENTREGAR (observação interna, não imprime) -->
+    <section id="tab-voltou" class="tab-panel no-print">
+      <p style="margin:0 0 12px;"><strong>Voltou sem entregar?</strong> A lista já abre com o que foi lançado no romaneio. Quem recebeu só escreve a <strong>observação do porquê não foi entregue</strong> e clica em Salvar. <strong>Não sai na impressão</strong> e fica como pendência — inclusive com selo na aba do romaneio — até atualizar a entrega.</p>
+      <div class="actions">
+        <button type="button" id="btn-voltou-atualizar" class="secondary">Atualizar lista</button>
+        <span id="voltou-feedback" class="feedback"></span>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Nº Pedido</th><th>Cliente</th><th>Motorista</th><th>Observação: por que não foi entregue?</th><th>Situação</th><th class="no-print">Ações</th></tr></thead>
+          <tbody id="tbody-voltou"></tbody>
+        </table>
+      </div>
+      <div class="summary"><span id="voltou-resumo">Pendências: 0</span></div>
     </section>
   </div>
 
@@ -4006,5 +4022,6 @@
     window.addEventListener('appinstalled', () => { btnInstalarPwa.style.display = 'none'; });
   </script>
 <script src="./crm-melhorias.js" defer></script>
+<script src="./voltou-sem-entregar.js" defer></script>
 </body>
 </html>
