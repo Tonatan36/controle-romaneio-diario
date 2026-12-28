@@ -665,6 +665,7 @@
       <button type="button" class="tab-btn" data-tab="tab-turnos">2. Turnos (Manhã / Tarde)</button>
       <button type="button" class="tab-btn" data-tab="tab-impressao">3. Impressão Diária</button>
       <button type="button" class="tab-btn" data-tab="tab-excel">4. Exportar para Excel</button>
+      <button type="button" class="success btn-compartilhar-whatsapp" title="Compartilhar só a folha de impressão filtrada">💬 Compartilhar no WhatsApp</button>
     </div>
 
     <!-- ABA 1: LANÇAMENTO -->
@@ -856,6 +857,9 @@
         </div>
         <div class="field" style="justify-content: flex-end;">
           <button type="button" id="btn-imprimir" class="primary">Imprimir filtro selecionado</button>
+        </div>
+        <div class="field" style="justify-content: flex-end;">
+          <button type="button" class="success btn-compartilhar-whatsapp" title="Compartilhar só esta folha de impressão">💬 Compartilhar no WhatsApp</button>
         </div>
       </div>
 
@@ -2343,6 +2347,218 @@
       btn.addEventListener('click', () => { ativarAba(btn.dataset.tab); renderizar(); });
     });
 
+
+    // ===== Compartilhar folha de impressão no WhatsApp =====
+    function obterItensImpressao() {
+      return itensCache
+        .filter(i => i.data === filtroData.value && (!filtroTurno.value || normalizarTurno(i.turno) === filtroTurno.value) && (!filtroMotorista.value || (i.motorista || '').toUpperCase() === filtroMotorista.value))
+        .sort((a, b) => normalizarTurno(a.turno).localeCompare(normalizarTurno(b.turno)));
+    }
+
+    function textoStatusImpressaoItem(item) {
+      const st = normalizarStatusEntrega(item.statusEntrega);
+      const mot = (item.motivoNaoEntrega || '').toUpperCase();
+      return st === 'ENTREGUE' ? 'ENTREGUE' : (st === 'FALTOU MATERIAL' ? (mot ? `FALTOU MATERIAL (${mot})` : 'FALTOU MATERIAL') : (st === 'NÃO ENTREGUE' ? (mot ? `NÃO ENTREGUE (${mot})` : 'NÃO ENTREGUE') : ''));
+    }
+
+    // WHATSAPP-PDF-INICIO (funções puras, testáveis sem navegador)
+    function montarResumoRomaneioWhats(meta) {
+      return [
+        `Romaneio de entrega - ${meta.dataBR}`,
+        `Turno: ${meta.turno || 'TODOS'} | Motorista: ${meta.motorista || 'TODOS'}`,
+        `Pedidos: ${meta.quantidade} | Total: ${meta.totalFormatado}`
+      ].join('\n');
+    }
+
+    function nomeArquivoRomaneioPdf(meta) {
+      const limpo = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-+|-+$/g, '').toLowerCase();
+      const partes = ['romaneio', meta.dataISO, limpo(meta.turno), limpo(meta.motorista)].filter(Boolean);
+      return partes.join('-') + '.pdf';
+    }
+
+    function gerarPdfRomaneioBytes(linhas, meta) {
+      const paraLatin1 = t => String(t == null ? '' : t)
+        .replace(/[\u2010-\u2015]/g, '-').replace(/[\u2022\u00b7]/g, '-')
+        .split('').map(c => c.charCodeAt(0) <= 255 ? c : '?').join('');
+      const esc = t => paraLatin1(t).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+      const larguraPagina = 595, alturaPagina = 842, margem = 36;
+      const larguraUtil = larguraPagina - margem * 2;
+      const colunas = [
+        { titulo: 'Nº Pedido', pct: 10 }, { titulo: 'Turno', pct: 9 },
+        { titulo: 'Motorista', pct: 13 }, { titulo: 'Cliente', pct: 24 },
+        { titulo: 'Valor', pct: 11, num: true }, { titulo: 'Bairro', pct: 13 },
+        { titulo: 'Observação', pct: 11 }, { titulo: 'Status', pct: 9 }
+      ];
+      const larguras = colunas.map(c => larguraUtil * c.pct / 100);
+      const quebrar = (texto, largura, fonte) => {
+        const maxChars = Math.max(3, Math.floor((largura - 8) / (fonte * 0.56)));
+        const palavras = paraLatin1(texto).split(/\s+/).filter(Boolean);
+        if (!palavras.length) return [''];
+        const out = []; let atual = '';
+        for (const palavra of palavras) {
+          const pedacos = [];
+          for (let i = 0; i < palavra.length; i += maxChars) pedacos.push(palavra.slice(i, i + maxChars));
+          for (const pedaco of pedacos) {
+            if (!atual) atual = pedaco;
+            else if ((atual + ' ' + pedaco).length <= maxChars) atual += ' ' + pedaco;
+            else { out.push(atual); atual = pedaco; }
+          }
+        }
+        if (atual) out.push(atual);
+        return out;
+      };
+      const paginas = [];
+      let ops = [], y = 0;
+      const texto = (t, x, yy, fonte, negrito, alinharDireita) => {
+        const larguraTexto = paraLatin1(t).length * fonte * (negrito ? 0.55 : 0.52);
+        const xx = alinharDireita ? x - larguraTexto : x;
+        ops.push(`BT /${negrito ? 'F2' : 'F1'} ${fonte} Tf 0 0 0 rg ${xx.toFixed(1)} ${yy.toFixed(1)} Td (${esc(t)}) Tj ET`);
+      };
+      const retangulo = (x, yy, w, h, preencher, cor) => {
+        ops.push(`${cor || '0 0 0'} ${preencher ? 'rg' : 'RG'} 0.7 w ${x.toFixed(1)} ${yy.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re ${preencher ? 'f' : 'S'}`);
+      };
+      const cabecalhoTabela = () => {
+        let x = margem;
+        retangulo(margem, y - 18, larguraUtil, 18, true, '0.95 0.96 0.97');
+        colunas.forEach((c, i) => {
+          retangulo(x, y - 18, larguras[i], 18, false);
+          texto(c.titulo, c.num ? x + larguras[i] - 4 : x + 4, y - 12, 7.5, true, !!c.num);
+          x += larguras[i];
+        });
+        y -= 18;
+      };
+      const novaPagina = (primeira) => {
+        if (ops.length) paginas.push(ops.join('\n'));
+        ops = []; y = alturaPagina - margem;
+        if (primeira) {
+          retangulo(margem, y - 92, larguraUtil, 92, false);
+          retangulo(margem + 8, y - 84, 104, 76, true, '0.98 0.80 0.08');
+          texto('AF', margem + 42, y - 42, 26, true);
+          texto('ACOFORTE', margem + 22, y - 62, 11, true);
+          texto('ACO FORTE COMERCIO VAREJISTA DE FERRAGENS LTDA', margem + 126, y - 24, 11, true);
+          texto('CNPJ: 70109897000171    IE: 161040136', margem + 150, y - 42, 8, false);
+          texto('END: R DOUTOR MANOEL LOPES  BAIRRO: ERNESTO GEISEL  CEP: 58075427', margem + 126, y - 56, 8, false);
+          texto('FONE: (83) 988659530   EMAIL: acofortejpa@hotmail.com', margem + 150, y - 70, 8, false);
+          y -= 92;
+          retangulo(margem, y - 44, larguraUtil, 44, false);
+          texto('ROMANEIO DE ENTREGA', margem + 150, y - 30, 17, true);
+          texto(`DATA: ${meta.dataBR}`, margem + larguraUtil - 118, y - 20, 8, true);
+          texto(`HORA: ${meta.hora}`, margem + larguraUtil - 118, y - 34, 8, true);
+          y -= 44;
+          retangulo(margem, y - 18, larguraUtil, 18, true, '0.97 0.98 0.99');
+          retangulo(margem, y - 18, larguraUtil, 18, false);
+          texto(`ROTA: ${meta.dataBR} | TURNO: ${meta.turno || 'TODOS'} | MOTORISTA: ${meta.motorista || 'TODOS'}`, margem + 8, y - 12, 8, true);
+          texto(`PEDIDOS: ${meta.quantidade}`, margem + larguraUtil - 8, y - 12, 8, true, true);
+          y -= 24;
+        } else {
+          texto(`ROMANEIO DE ENTREGA - ${meta.dataBR} (continuacao)`, margem, y - 4, 10, true);
+          y -= 22;
+        }
+        cabecalhoTabela();
+      };
+      novaPagina(true);
+      for (const linha of linhas) {
+        const celulas = linha.map((celula, i) => quebrar(celula, larguras[i], 7.5));
+        const alturaLinha = Math.max(18, Math.max(...celulas.map(c => c.length)) * 9 + 7);
+        if (y - alturaLinha < margem + 54) novaPagina(false);
+        let x = margem;
+        celulas.forEach((linhasCelula, i) => {
+          retangulo(x, y - alturaLinha, larguras[i], alturaLinha, false);
+          linhasCelula.forEach((t, j) => {
+            texto(t, colunas[i].num ? x + larguras[i] - 4 : x + 4, y - 12 - j * 9, 7.5, false, !!colunas[i].num);
+          });
+          x += larguras[i];
+        });
+        y -= alturaLinha;
+      }
+      if (y < margem + 110) novaPagina(false);
+      y -= 18;
+      texto(`Entregas no dia: ${meta.quantidade}`, margem, y, 10, true);
+      texto(`Total do romaneio: ${meta.totalFormatado}`, margem + larguraUtil, y, 10, true, true);
+      y -= 52;
+      ops.push(`0 0 0 RG 0.9 w ${margem + 110} ${y} ${larguraUtil - 220} 0 re S`);
+      texto('ASSINATURA DO MOTORISTA', margem + 196, y - 14, 8, true);
+      if (meta.motorista) texto(meta.motorista, margem + 226, y - 27, 8, false);
+      paginas.push(ops.join('\n'));
+
+      const objetos = [];
+      const fonteRegular = 3, fonteNegrito = 4;
+      const primeiraPagina = 5;
+      objetos[1] = `<< /Type /Catalog /Pages 2 0 R >>`;
+      objetos[2] = `<< /Type /Pages /Kids [${paginas.map((_, i) => `${primeiraPagina + i * 2} 0 R`).join(' ')}] /Count ${paginas.length} >>`;
+      objetos[fonteRegular] = `<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>`;
+      objetos[fonteNegrito] = `<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>`;
+      paginas.forEach((conteudo, i) => {
+        const pagina = primeiraPagina + i * 2, fluxo = pagina + 1;
+        objetos[pagina] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${larguraPagina} ${alturaPagina}] /Resources << /Font << /F1 ${fonteRegular} 0 R /F2 ${fonteNegrito} 0 R >> >> /Contents ${fluxo} 0 R >>`;
+        objetos[fluxo] = `<< /Length ${conteudo.length} >>\nstream\n${conteudo}\nendstream`;
+      });
+      let pdf = '%PDF-1.4\n';
+      const deslocamentos = [0];
+      for (let i = 1; i < objetos.length; i++) {
+        deslocamentos[i] = pdf.length;
+        pdf += `${i} 0 obj\n${objetos[i]}\nendobj\n`;
+      }
+      const inicioXref = pdf.length;
+      pdf += `xref\n0 ${objetos.length}\n0000000000 65535 f \n`;
+      for (let i = 1; i < objetos.length; i++) pdf += `${String(deslocamentos[i]).padStart(10, '0')} 00000 n \n`;
+      pdf += `trailer\n<< /Size ${objetos.length} /Root 1 0 R >>\nstartxref\n${inicioXref}\n%%EOF`;
+      return Uint8Array.from(paraLatin1(pdf), c => c.charCodeAt(0) & 255);
+    }
+    // WHATSAPP-PDF-FIM
+
+    async function compartilharRomaneioWhatsApp() {
+      ativarAba('tab-impressao');
+      renderizar();
+      const itens = obterItensImpressao();
+      if (!itens.length) {
+        alert('Nenhum pedido no filtro da Impressão Diária. Confira data, turno e motorista antes de compartilhar.');
+        return;
+      }
+      const meta = {
+        dataISO: filtroData.value,
+        dataBR: formatarDataBR(filtroData.value),
+        hora: obterHoraAtualBR(),
+        turno: filtroTurno.value || '',
+        motorista: filtroMotorista.value || '',
+        quantidade: itens.length,
+        totalFormatado: formatarMoeda(itens.reduce((a, i) => a + Number(i.valor || 0), 0))
+      };
+      const linhas = itens.map(item => [
+        (item.pedido || '').toUpperCase(),
+        normalizarTurno(item.turno),
+        (item.motorista || '').toUpperCase(),
+        (item.cliente || '').toUpperCase(),
+        formatarMoeda(item.valor),
+        bairroDoItem(item) || '-',
+        (item.observacao || '-').toUpperCase(),
+        textoStatusImpressaoItem(item)
+      ]);
+      const nomeArquivo = nomeArquivoRomaneioPdf(meta);
+      const arquivo = new File([gerarPdfRomaneioBytes(linhas, meta)], nomeArquivo, { type: 'application/pdf' });
+      const resumo = montarResumoRomaneioWhats(meta);
+      // Sem número inventado e sem envio automático: quem escolhe o contato é o usuário.
+      if (navigator.canShare && navigator.canShare({ files: [arquivo] })) {
+        try {
+          await navigator.share({ files: [arquivo], title: 'Romaneio de entrega', text: resumo });
+          return;
+        } catch (erro) {
+          if (erro && erro.name === 'AbortError') return;
+          // Se o compartilhamento com arquivo falhar, cai para baixar + WhatsApp.
+        }
+      }
+      const url = URL.createObjectURL(arquivo);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = nomeArquivo;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      window.open('https://wa.me/?text=' + encodeURIComponent(resumo + `\n\nAnexe o PDF baixado: ${nomeArquivo}`), '_blank');
+      alert(`PDF da folha de impressão baixado (${nomeArquivo}). No WhatsApp que abriu, escolha o contato e anexe esse PDF antes de enviar.`);
+    }
+
     function imprimirHoje() {
       filtroData.value = obterDataHojeLocal();
       filtroTurno.value = '';
@@ -2364,6 +2580,7 @@
     document.getElementById('btn-imprimir-hoje-topo').addEventListener('click', imprimirHoje);
     document.getElementById('btn-imprimir-hoje-aba').addEventListener('click', imprimirHoje);
     document.getElementById('btn-imprimir').addEventListener('click', () => { renderizar(); window.print(); });
+    document.querySelectorAll('.btn-compartilhar-whatsapp').forEach(btn => btn.addEventListener('click', compartilharRomaneioWhatsApp));
 
     document.getElementById('form-romaneio').addEventListener('submit', async e => {
       e.preventDefault();
@@ -2775,14 +2992,10 @@
       filtroMotorista.innerHTML = `<option value="">TODOS OS MOTORISTAS</option>` + motoristasDia.map(m => `<option value="${escaparHTML(m)}">${escaparHTML(m)}</option>`).join('');
       filtroMotorista.value = motoristasDia.includes(motoristaAtual) ? motoristaAtual : '';
 
-      const itensImp = itensCache
-        .filter(i => i.data === filtroData.value && (!filtroTurno.value || normalizarTurno(i.turno) === filtroTurno.value) && (!filtroMotorista.value || (i.motorista || '').toUpperCase() === filtroMotorista.value))
-        .sort((a, b) => normalizarTurno(a.turno).localeCompare(normalizarTurno(b.turno)));
+      const itensImp = obterItensImpressao();
 
       document.getElementById('tbody-impressao').innerHTML = itensImp.map(item => {
-        const st = normalizarStatusEntrega(item.statusEntrega);
-        const mot = (item.motivoNaoEntrega || '').toUpperCase();
-        let textoStatusImpressao = st === 'ENTREGUE' ? 'ENTREGUE' : (st === 'FALTOU MATERIAL' ? (mot ? `FALTOU MATERIAL (${mot})` : 'FALTOU MATERIAL') : (st === 'NÃO ENTREGUE' ? (mot ? `NÃO ENTREGUE (${mot})` : 'NÃO ENTREGUE') : ''));
+        let textoStatusImpressao = textoStatusImpressaoItem(item);
         return `
           <tr>
             <td>${escaparHTML((item.pedido || '').toUpperCase())}</td>
