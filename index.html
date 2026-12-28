@@ -457,7 +457,9 @@
       tr { break-inside: avoid; page-break-inside: avoid; }
       .print-header-box { display: block !important; }
       .print-signatures { display: block !important; }
-      th, td { border: 1px solid #000 !important; color: #000 !important; background: #fff !important; padding: 6px 8px; font-size: 0.84rem; }
+      #tab-impressao table { table-layout: fixed; }
+      #tab-impressao th, #tab-impressao td { overflow-wrap: anywhere; word-break: break-word; }
+      th, td { border: 1px solid #000 !important; color: #000 !important; background: #fff !important; padding: 4px 5px; font-size: 0.72rem; }
       th { background: #f1f5f9 !important; font-weight: 800; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .summary { color: #000 !important; border-top: 1px solid #000; padding-top: 8px; }
     }
@@ -706,6 +708,11 @@
             <input type="text" id="valor" inputmode="numeric" placeholder="R$ 0,00" required />
           </div>
           <div class="field">
+            <label for="bairro">Bairro</label>
+            <input type="text" id="bairro" list="lista-bairros" placeholder="Preenche pelo código ou digite" autocomplete="off" />
+            <datalist id="lista-bairros"></datalist>
+          </div>
+          <div class="field">
             <label for="observacao">Observação</label>
             <input type="text" id="observacao" placeholder="Ex.: Ligar antes, entrega de manhã" />
           </div>
@@ -720,7 +727,7 @@
 
       <div class="toolbar-busca no-print">
         <div class="field busca-box">
-          <label for="busca-rapida">Buscar na data (pedido, cliente, motorista, turno, status ou observação)</label>
+          <label for="busca-rapida">Buscar na data (pedido, cliente, bairro, motorista, turno, status ou observação)</label>
           <input type="text" id="busca-rapida" placeholder="Digite para filtrar... (Atalho: /)" />
         </div>
         <div class="atalhos-dica">
@@ -738,6 +745,7 @@
               <th>Nº Pedido</th>
               <th>Cliente</th>
               <th class="num">Valor</th>
+              <th>Bairro</th>
               <th>Observação</th>
               <th class="no-print">Status Entrega</th>
               <th class="no-print">Ações</th>
@@ -806,6 +814,7 @@
               <th>Nº Pedido</th>
               <th>Cliente</th>
               <th class="num">Valor</th>
+              <th>Bairro</th>
               <th>Observação</th>
               <th class="no-print">Status Entrega</th>
               <th class="no-print">Mover Turno</th>
@@ -887,6 +896,11 @@
 
       <div class="table-wrapper">
         <table>
+          <colgroup>
+            <col style="width: 10%" /><col style="width: 9%" /><col style="width: 13%" />
+            <col style="width: 24%" /><col style="width: 11%" /><col style="width: 13%" />
+            <col style="width: 11%" /><col style="width: 9%" />
+          </colgroup>
           <thead>
             <tr>
               <th>Nº Pedido</th>
@@ -894,6 +908,7 @@
               <th>Motorista</th>
               <th>Cliente</th>
               <th class="num">Valor</th>
+              <th>Bairro</th>
               <th>Observação</th>
               <th>Status</th>
             </tr>
@@ -972,6 +987,7 @@
         <label><input type="checkbox" class="col-check" value="pedido" checked /> Nº Pedido</label>
         <label><input type="checkbox" class="col-check" value="cliente" checked /> Cliente</label>
         <label><input type="checkbox" class="col-check" value="valor" checked /> Valor</label>
+        <label><input type="checkbox" class="col-check" value="bairro" checked /> Bairro</label>
         <label><input type="checkbox" class="col-check" value="observacao" checked /> Observação</label>
         <label><input type="checkbox" class="col-check" value="statusEntrega" checked /> Status Entrega</label>
         <label><input type="checkbox" class="col-check" value="motivoNaoEntrega" checked /> Obs. Ocorrência</label>
@@ -1684,6 +1700,7 @@
     const statusCodigoCliente = document.getElementById('status-codigo-cliente');
     const clienteInput = document.getElementById('cliente');
     const valorInput = document.getElementById('valor');
+    const bairroInput = document.getElementById('bairro');
     const observacaoInput = document.getElementById('observacao');
     const buscaRapidaInput = document.getElementById('busca-rapida');
     const feedbackClienteNovo = document.getElementById('feedback-cliente-novo');
@@ -1878,6 +1895,7 @@
       const codExato = String(codigoDigitado || '').trim();
 
       if (!codExato) {
+        bairroInput.value = '';
         statusCodigoCliente.textContent = '';
         codigoClienteInput.classList.remove('input-found', 'input-new-client');
         return;
@@ -1912,6 +1930,7 @@
 
       if (encontrado && encontrado.nome) {
         clienteInput.value = encontrado.nome;
+        if (encontrado.bairro) bairroInput.value = encontrado.bairro;
         clienteInput.classList.remove('input-invalid');
         codigoClienteInput.classList.remove('input-new-client');
         codigoClienteInput.classList.add('input-found');
@@ -1928,6 +1947,12 @@
     }
 
     codigoClienteInput.addEventListener('input', () => buscarClientePorCodigo(codigoClienteInput.value, false));
+    clienteInput.addEventListener('change', () => {
+      const nome = clienteInput.value.trim().toUpperCase();
+      const cli = Object.values(mapaClientes).find(c => c.nome === nome && c.bairro);
+      if (cli) bairroInput.value = cli.bairro;
+    });
+
     codigoClienteInput.addEventListener('keydown', e => {
       if (e.key === 'Enter') {
         e.preventDefault();
@@ -1970,7 +1995,7 @@
       aplicarMascaraMoedaInput(valorInput);
     });
 
-    [motoristaInput, pedidoInput, clienteInput, observacaoInput, buscaRapidaInput].forEach(campo => {
+    [motoristaInput, pedidoInput, clienteInput, bairroInput, observacaoInput, buscaRapidaInput].forEach(campo => {
       campo.addEventListener('input', function () {
         this.classList.remove('input-invalid');
         const inicio = this.selectionStart;
@@ -2058,6 +2083,7 @@
         pedido: (row.pedido || '').toUpperCase(),
         cliente: (row.cliente || '').toUpperCase(),
         valor: Number(row.valor || 0),
+        bairro: (row.bairro || '').toUpperCase(),
         observacao: (row.observacao || '').toUpperCase(),
         statusEntrega: normalizarStatusEntrega(row.status_entrega),
         motivoNaoEntrega: (row.motivo_nao_entrega || '').toUpperCase()
@@ -2073,6 +2099,7 @@
         pedido: (item.pedido || '').toUpperCase(),
         cliente: (item.cliente || '').toUpperCase(),
         valor: Number(item.valor || 0),
+        bairro: bairroDoItem(item),
         observacao: (item.observacao || '').toUpperCase(),
         status_entrega: normalizarStatusEntrega(item.statusEntrega),
         motivo_nao_entrega: (item.motivoNaoEntrega || '').toUpperCase()
@@ -2091,12 +2118,19 @@
 
     async function upsertSupabase(listaItens) {
       if (!listaItens || !listaItens.length) return;
-      const payload = listaItens.map(mapearItemAppParaBanco);
-      const resp = await fetch(`${SUPABASE_REST_URL}/${SUPABASE_TABLE}?on_conflict=id`, {
+      const enviar = payload => fetch(`${SUPABASE_REST_URL}/${SUPABASE_TABLE}?on_conflict=id`, {
         method: 'POST',
         headers: headersSupabase({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
         body: JSON.stringify(payload)
       });
+      const payload = listaItens.map(mapearItemAppParaBanco);
+      let resp = await enviar(payload);
+      if (!resp.ok) {
+        // Coluna bairro ainda não criada no banco: salva o resto sem travar a sincronização.
+        // Depois da migração (supabase/romaneios-bairro.sql), o bairro passa a sincronizar.
+        const semBairro = payload.map(({ bairro, ...resto }) => resto);
+        resp = await enviar(semBairro);
+      }
       if (!resp.ok) throw new Error(`Erro Supabase UPSERT: ${resp.status}`);
     }
 
@@ -2291,6 +2325,15 @@
         .replace(/"/g, '&quot;');
     }
 
+    function bairroDoItem(item) {
+      const direto = String(item?.bairro || '').trim().toUpperCase();
+      if (direto) return direto;
+      const nome = String(item?.cliente || '').trim().toUpperCase();
+      if (!nome) return '';
+      const cli = Object.values(mapaClientes).find(c => c.nome === nome && c.bairro);
+      return cli ? String(cli.bairro).trim().toUpperCase() : '';
+    }
+
     function ativarAba(tabId) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === tabId));
@@ -2341,6 +2384,7 @@
       const pedidoValor = pedidoInput.value.trim().toUpperCase();
       const codigoDigitado = codigoClienteInput.value.trim();
       const clienteValor = clienteInput.value.trim().toUpperCase();
+      const bairroValor = bairroInput.value.trim().toUpperCase();
       const obsValor = observacaoInput.value.trim().toUpperCase();
 
       const duplicado = itensCache.some(i => i.data === dataValor && (i.pedido || '').toUpperCase() === pedidoValor);
@@ -2359,7 +2403,7 @@
 
       const novaLista = [...itensCache, {
         id: Date.now(), data: dataValor, turno: turnoValor, motorista: motoristaValor,
-        pedido: pedidoValor, cliente: clienteValor, valor: valorNum, observacao: obsValor,
+        pedido: pedidoValor, cliente: clienteValor, valor: valorNum, bairro: bairroValor, observacao: obsValor,
         statusEntrega: 'PENDENTE', motivoNaoEntrega: ''
       }];
 
@@ -2369,6 +2413,7 @@
       statusCodigoCliente.textContent = '';
       clienteInput.value = '';
       valorInput.value = '';
+      bairroInput.value = '';
       observacaoInput.value = '';
       pedidoInput.focus();
 
@@ -2417,6 +2462,7 @@
       const inpPed = row.querySelector('[data-field="pedido"]');
       const inpCli = row.querySelector('[data-field="cliente"]');
       const inpVal = row.querySelector('[data-field="valor"]');
+      const inpBairro = row.querySelector('[data-field="bairro"]');
       const inpObs = row.querySelector('[data-field="observacao"]');
 
       let ok = true;
@@ -2436,7 +2482,9 @@
       const novaLista = itensCache.map(item => item.id !== id ? item : {
         ...item, data: inpData.value, turno: normalizarTurno(inpTurno.value),
         motorista: inpMot.value.trim().toUpperCase(), pedido: inpPed.value.trim().toUpperCase(),
-        cliente: inpCli.value.trim().toUpperCase(), valor: novoValor, observacao: inpObs.value.trim().toUpperCase()
+        cliente: inpCli.value.trim().toUpperCase(), valor: novoValor,
+        bairro: inpBairro ? inpBairro.value.trim().toUpperCase() : bairroDoItem(item),
+        observacao: inpObs.value.trim().toUpperCase()
       });
 
       inlineEditId = null;
@@ -2468,6 +2516,7 @@
       pedido: { label: 'Nº PEDIDO', get: i => (i.pedido || '').toUpperCase(), num: false },
       cliente: { label: 'CLIENTE', get: i => (i.cliente || '').toUpperCase(), num: false },
       valor: { label: 'VALOR (R$)', get: i => formatarValorExcel(i.valor), num: true },
+      bairro: { label: 'BAIRRO', get: i => bairroDoItem(i), num: false },
       observacao: { label: 'OBSERVAÇÃO', get: i => (i.observacao || '').toUpperCase(), num: false },
       statusEntrega: { label: 'STATUS ENTREGA', get: i => normalizarStatusEntrega(i.statusEntrega), num: false },
       motivoNaoEntrega: { label: 'OBS. OCORRÊNCIA', get: i => (i.motivoNaoEntrega || '').toUpperCase(), num: false }
@@ -2618,6 +2667,8 @@
       const nomesHistorico = itensCache.map(i => (i.cliente || '').toUpperCase()).filter(Boolean);
       const todosClientes = [...new Set([...nomesHistorico, ...nomesBase])].sort();
       document.getElementById('lista-clientes').innerHTML = todosClientes.slice(0, 1500).map(c => `<option value="${escaparHTML(c)}"></option>`).join('');
+      const todosBairros = [...new Set([...Object.values(mapaClientes).map(c => c.bairro), ...itensCache.map(i => i.bairro)].filter(Boolean))].sort();
+      document.getElementById('lista-bairros').innerHTML = todosBairros.map(b => `<option value="${escaparHTML(b)}"></option>`).join('');
 
       const termoBusca = buscaRapidaInput.value.trim().toUpperCase();
       const itensCadastro = itensCache.filter(i => {
@@ -2629,6 +2680,7 @@
           (i.motivoNaoEntrega || '').toUpperCase().includes(termoBusca) ||
           (i.pedido || '').toUpperCase().includes(termoBusca) ||
           (i.cliente || '').toUpperCase().includes(termoBusca) ||
+          bairroDoItem(i).includes(termoBusca) ||
           (i.motorista || '').toUpperCase().includes(termoBusca) ||
           (i.observacao || '').toUpperCase().includes(termoBusca)
         );
@@ -2646,6 +2698,7 @@
               <td><input type="text" class="inline-input" data-field="pedido" value="${escaparHTML(item.pedido)}" oninput="this.value=this.value.toUpperCase()" /></td>
               <td><input type="text" class="inline-input" data-field="cliente" list="lista-clientes" value="${escaparHTML(item.cliente)}" oninput="this.value=this.value.toUpperCase()" /></td>
               <td><input type="text" class="inline-input num" data-field="valor" value="${formatarMoeda(item.valor)}" oninput="aplicarMascaraMoedaInput(this)" /></td>
+              <td><input type="text" class="inline-input" data-field="bairro" list="lista-bairros" value="${escaparHTML(bairroDoItem(item))}" oninput="this.value=this.value.toUpperCase()" /></td>
               <td><input type="text" class="inline-input" data-field="observacao" value="${escaparHTML(item.observacao)}" oninput="this.value=this.value.toUpperCase()" /></td>
               <td class="no-print">${renderControleStatusEntrega(item)}</td>
               <td class="no-print"><div class="acoes-celula"><button type="button" class="success" style="min-height:32px;padding:4px 10px;" onclick="salvarEdicaoInline(${item.id})">Salvar</button><button type="button" class="secondary" style="min-height:32px;padding:4px 10px;" onclick="cancelarEdicaoInline()">Cancelar</button></div></td>
@@ -2659,6 +2712,7 @@
             <td>${escaparHTML((item.pedido || '').toUpperCase())}</td>
             <td>${escaparHTML((item.cliente || '').toUpperCase())}</td>
             <td class="num">${formatarMoeda(item.valor)}</td>
+            <td>${escaparHTML(bairroDoItem(item) || '-')}</td>
             <td>${escaparHTML((item.observacao || '-').toUpperCase())}</td>
             <td class="no-print" ondblclick="event.stopPropagation()">${renderControleStatusEntrega(item)}</td>
             <td class="no-print"><div class="acoes-celula"><button type="button" class="warning" onclick="iniciarEdicaoInline(${item.id})">Editar</button><button type="button" class="danger" onclick="excluirItem(${item.id})">Excluir</button></div></td>
@@ -2706,6 +2760,7 @@
             <td>${escaparHTML((item.pedido || '').toUpperCase())}</td>
             <td>${escaparHTML((item.cliente || '').toUpperCase())}</td>
             <td class="num">${formatarMoeda(item.valor)}</td>
+            <td>${escaparHTML(bairroDoItem(item) || '-')}</td>
             <td>${escaparHTML((item.observacao || '-').toUpperCase())}</td>
             <td class="no-print">${renderControleStatusEntrega(item)}</td>
             <td class="no-print"><button type="button" class="secondary" style="min-height:32px;padding:4px 10px;font-size:0.8rem;" onclick="alternarTurnoItem(${item.id})">Mover p/ ${destino}</button></td>
@@ -2735,8 +2790,9 @@
             <td>${escaparHTML((item.motorista || '').toUpperCase())}</td>
             <td>${escaparHTML((item.cliente || '').toUpperCase())}</td>
             <td class="num">${formatarMoeda(item.valor)}</td>
+            <td>${escaparHTML(bairroDoItem(item) || '-')}</td>
             <td>${escaparHTML((item.observacao || '-').toUpperCase())}</td>
-            <td style="min-width: 145px;">${escaparHTML(textoStatusImpressao)}</td>
+            <td>${escaparHTML(textoStatusImpressao)}</td>
           </tr>`;
       }).join('');
 
